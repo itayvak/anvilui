@@ -1,12 +1,12 @@
-/* Material 3 chips: 32px tall, outlined, with 8px corners */
+/* Material 3 chips: outlined, with 8px corners */
 .avl-chip {
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
-    gap: var(--avl-spacing-x2);
+    gap: var(--avl-chip-gap);
     box-sizing: border-box;
-    height: var(--avl-spacing-x8);
-    padding: 0 var(--avl-spacing-x4);
+    height: var(--avl-chip-height);
+    padding: 0 var(--avl-chip-padding);
     border: var(--avl-outline-size) solid var(--avl-color-outline);
     border-radius: calc(var(--avl-radius-small) * 2);
     background-color: transparent;
@@ -23,13 +23,35 @@
         transform var(--avl-ease-length-normal) var(--avl-ease-out);
 }
 
+/* Material's 32px */
+.avl-chip-size-normal {
+    --avl-chip-height: var(--avl-spacing-x8);
+    --avl-chip-padding: var(--avl-spacing-x4);
+    --avl-chip-icon-padding: var(--avl-spacing-x2);
+    --avl-chip-gap: var(--avl-spacing-x2);
+    --avl-chip-icon-size: 18px;
+    --avl-chip-remove-size: var(--avl-spacing-x6);
+    --avl-chip-remove-offset: calc(var(--avl-spacing-x1) * -1);
+}
+
+/* A more compact 28px */
+.avl-chip-size-small {
+    --avl-chip-height: var(--avl-spacing-x7);
+    --avl-chip-padding: var(--avl-spacing-x3);
+    --avl-chip-icon-padding: calc(var(--avl-spacing-x1) * 1.5);
+    --avl-chip-gap: calc(var(--avl-spacing-x1) * 1.5);
+    --avl-chip-icon-size: 16px;
+    --avl-chip-remove-size: var(--avl-spacing-x5);
+    --avl-chip-remove-offset: calc(var(--avl-spacing-x1) * -0.5);
+}
+
 /* A leading icon sits closer to the edge */
 .avl-chip-has-icon {
-    padding-inline-start: var(--avl-spacing-x2);
+    padding-inline-start: var(--avl-chip-icon-padding);
 }
 
 .avl-chip .avl-icon {
-    font-size: 18px;
+    font-size: var(--avl-chip-icon-size);
 }
 
 /* Only the clickable kinds; an input chip's own surface isn't a button */
@@ -66,7 +88,7 @@
 }
 
 .avl-filter-chip[data-pressed] {
-    padding-inline-start: var(--avl-spacing-x2);
+    padding-inline-start: var(--avl-chip-icon-padding);
     border-color: transparent;
     background-color: var(--avl-color-tonal-container);
     color: var(--avl-color-on-tonal-container);
@@ -85,7 +107,7 @@
 }
 
 /* Input: the remove button gets the end padding */
-.avl-input-chip {
+.avl-input-chip-removable {
     padding-inline-end: var(--avl-spacing-x1);
 }
 
@@ -93,9 +115,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: var(--avl-spacing-x6);
-    height: var(--avl-spacing-x6);
-    margin-inline-start: calc(var(--avl-spacing-x1) * -1);
+    width: var(--avl-chip-remove-size);
+    height: var(--avl-chip-remove-size);
+    margin-inline-start: var(--avl-chip-remove-offset);
     padding: 0;
     border: none;
     border-radius: var(--avl-radius-full);

@@ -9,11 +9,17 @@ import { Icon } from '../Icon/Icon'
 import { cx, mergeRefs, withClass } from '../../utils'
 import './chip.css'
 
-// Material's assist and suggestion chips: a compact button.
-export type ChipProps = BaseButtonProps & {
-    /** Material Symbol before the label. */
-    startIcon?: MaterialSymbol
+type ChipSizeProps = {
+    /** 32px tall, or a more compact 28px. @default 'normal' */
+    size?: 'small' | 'normal'
 }
+
+// Material's assist and suggestion chips: a compact button.
+export type ChipProps = BaseButtonProps &
+    ChipSizeProps & {
+        /** Material Symbol before the label. */
+        startIcon?: MaterialSymbol
+    }
 
 /**
  * A compact button for suggestions and quick actions. For on/off filters
@@ -22,12 +28,22 @@ export type ChipProps = BaseButtonProps & {
  * @example
  * <Chip startIcon="event" onClick={addToCalendar}>Add to calendar</Chip>
  */
-export function Chip({ startIcon, className, children, ...props }: ChipProps) {
+export function Chip({
+    size = 'normal',
+    startIcon,
+    className,
+    children,
+    ...props
+}: ChipProps) {
     return (
         <BaseButton
             {...props}
             className={withClass(
-                cx('avl-chip', startIcon && 'avl-chip-has-icon'),
+                cx(
+                    'avl-chip',
+                    `avl-chip-size-${size}`,
+                    startIcon && 'avl-chip-has-icon'
+                ),
                 className
             )}
         >
@@ -39,7 +55,7 @@ export function Chip({ startIcon, className, children, ...props }: ChipProps) {
 
 // Toggles on and off: `pressed` / `defaultPressed` / `onPressedChange`.
 // Shows a checkmark while on.
-export type FilterChipProps = Toggle.Props
+export type FilterChipProps = Toggle.Props & ChipSizeProps
 
 /**
  * A chip that toggles on and off, showing a checkmark while on. State:
@@ -48,11 +64,19 @@ export type FilterChipProps = Toggle.Props
  * @example
  * <FilterChip pressed={vegan} onPressedChange={setVegan}>Vegan</FilterChip>
  */
-export function FilterChip({ className, children, ...props }: FilterChipProps) {
+export function FilterChip({
+    size = 'normal',
+    className,
+    children,
+    ...props
+}: FilterChipProps) {
     return (
         <Toggle
             {...props}
-            className={withClass('avl-chip avl-filter-chip', className)}
+            className={withClass(
+                `avl-chip avl-filter-chip avl-chip-size-${size}`,
+                className
+            )}
         >
             <Icon name="check" className="avl-filter-chip-check" />
             {children}
@@ -60,22 +84,25 @@ export function FilterChip({ className, children, ...props }: FilterChipProps) {
     )
 }
 
-// A value the user entered or picked, like a tag or a recipient, with a
-// button to remove it. Not a button itself: the remove button is inside it.
-export type InputChipProps = ComponentProps<'span'> & {
-    /** Called when the remove (×) button is clicked. */
-    onRemove: () => void
-    /** Accessible name of the remove button, e.g. "Remove Alice". @default 'Remove' */
-    removeLabel?: string
-    /** Material Symbol before the label. */
-    startIcon?: MaterialSymbol
-    /** Disables the remove button and dims the chip. */
-    disabled?: boolean
-}
+// A value the user entered or picked, like a tag or a recipient. Not a
+// button itself: with `onRemove` it holds a remove button, without it it's
+// a static label.
+export type InputChipProps = ComponentProps<'span'> &
+    ChipSizeProps & {
+        /** Called when the remove (×) button is clicked. Omit for a static, non-interactive chip with no remove button. */
+        onRemove?: () => void
+        /** Accessible name of the remove button, e.g. "Remove Alice". @default 'Remove' */
+        removeLabel?: string
+        /** Material Symbol before the label. */
+        startIcon?: MaterialSymbol
+        /** Disables the remove button and dims the chip. */
+        disabled?: boolean
+    }
 
 /**
- * A removable value, like a tag or recipient. Plays an exit animation, then
- * calls `onRemove`: remove it from your list there.
+ * A value, like a tag or recipient. With `onRemove` it gets a remove button
+ * that plays an exit animation, then calls `onRemove`: remove it from your
+ * list there. Without `onRemove` it's a static label.
  *
  * @example
  * {tags.map((t) => (
@@ -83,6 +110,7 @@ export type InputChipProps = ComponentProps<'span'> & {
  * ))}
  */
 export function InputChip({
+    size = 'normal',
     onRemove,
     removeLabel = 'Remove',
     startIcon,
@@ -98,7 +126,7 @@ export function InputChip({
     // Shrinks and fades out first, and only then asks to be removed
     const remove = () => {
         const el = local.current
-        if (!el || removing) return
+        if (!el || !onRemove || removing) return
         setRemoving(true)
         const exit = el.animate(collapse(el), {
             ...tokenTiming(el),
@@ -121,7 +149,9 @@ export function InputChip({
             ref={mergeRefs(local, ref)}
             className={cx(
                 'avl-chip avl-input-chip',
+                `avl-chip-size-${size}`,
                 startIcon && 'avl-chip-has-icon',
+                onRemove && 'avl-input-chip-removable',
                 className
             )}
             data-disabled={disabled || undefined}
@@ -129,14 +159,16 @@ export function InputChip({
         >
             {startIcon && <Icon name={startIcon} />}
             {children}
-            <BaseButton
-                className="avl-input-chip-remove"
-                aria-label={removeLabel}
-                disabled={disabled || removing}
-                onClick={remove}
-            >
-                <Icon name="close" />
-            </BaseButton>
+            {onRemove && (
+                <BaseButton
+                    className="avl-input-chip-remove"
+                    aria-label={removeLabel}
+                    disabled={disabled || removing}
+                    onClick={remove}
+                >
+                    <Icon name="close" />
+                </BaseButton>
+            )}
         </span>
     )
 }
