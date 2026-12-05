@@ -54,6 +54,37 @@ export function parseTyped(text: string, order: DateField[]) {
     return makeDate(+parts.year, +parts.month - 1, +parts.day)
 }
 
+/** A date range, both ends included, as `"YYYY-MM-DD"` strings. */
+export type DateRange = { start: string; end: string }
+
+// Internally, a single date is a span that starts and ends on it
+export type Span = { start: Date; end: Date }
+
+export const spanOf = (a: Date, b: Date): Span =>
+    a <= b ? { start: a, end: b } : { start: b, end: a }
+
+export function toSpan(
+    value: string | DateRange | null | undefined
+): Span | null {
+    if (value == null) return null
+    if (typeof value === 'string') {
+        const date = fromIso(value)
+        return date && { start: date, end: date }
+    }
+    const start = fromIso(value.start)
+    const end = fromIso(value.end)
+    return start && end ? spanOf(start, end) : null
+}
+
+// Two dates, in either order, with anything between them ("1/2/2026 - 1/9/2026")
+export function parseTypedRange(text: string, order: DateField[]) {
+    const numbers = text.match(/\d+/g)
+    if (numbers?.length !== 6) return null
+    const start = parseTyped(numbers.slice(0, 3).join('/'), order)
+    const end = parseTyped(numbers.slice(3).join('/'), order)
+    return start && end ? spanOf(start, end) : null
+}
+
 export type Time = { h: number; m: number }
 
 // "HH:mm" (or "H:mm") to hours and minutes

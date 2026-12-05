@@ -60,9 +60,9 @@ createRoot(document.getElementById('root')!).render(
 | Display | `Avatar`, `AvatarGroup`, `Badge`, `Icon`, `Progress`, `Skeleton`, `Sticker`, `AnimatedNumber`, `Kbd` | [avatar](docs/avatar.md), [avatar-group](docs/avatar-group.md), [badge](docs/badge.md), [icons](docs/icons.md), [progress](docs/progress.md), [skeleton](docs/skeleton.md), [sticker](docs/sticker.md), [animated-number](docs/animated-number.md), [kbd](docs/kbd.md) |
 | Hooks | `useSnackbar` (toasts), `useConfetti`, `useAnvil` | [snackbar](docs/snackbar.md), [confetti](docs/confetti.md), [theming](docs/theming.md) |
 | Motion | `morph`, `morphBetween` | [morph.md](docs/morph.md) |
-| Types | `<Name>Props` for every component; `MaterialSymbol` (icon names), `ComponentColor`, `ComponentFillType`, `ColorProps`, `Theme`, `ThemePair`, `CreateThemeOptions`, `DesignTokens`, `Font`, `FontSize`, `Ease`, `EaseLength`, `ColorType`, `ColorModeSetting`, `TypographyType`, `TypographyTag`, `SnackbarOptions`, `ConfettiOptions`, `ConfettiOrigin`, `MorphOptions` | |
+| Types | `<Name>Props` for every component; `MaterialSymbol` (icon names), `ComponentColor`, `ComponentFillType`, `ColorProps`, `Theme`, `ThemePair`, `CreateThemeOptions`, `DesignTokens`, `Font`, `FontSize`, `Ease`, `EaseLength`, `ColorType`, `ColorModeSetting`, `TypographyType`, `TypographyTag`, `DateRange`, `SnackbarOptions`, `ConfettiOptions`, `ConfettiOrigin`, `MorphOptions` | |
 
-Nothing else is exported. Not in the library: `Box`, `Stack`, `Grid`, `Container`, `Label`, `FieldLabel`, `Form`, `Spinner`, `Toast`/`Toaster`, `Alert`, `Banner`, `Breadcrumbs`, `Pagination`, `Stepper`, `DataGrid`, `DatePicker` (use `DateInput`), `Drawer` (use `NavigationDrawer` / `BottomSheet`), `DropdownMenu` (use `Menu`), `Separator` (use `Divider`), `Sheet` (use `BottomSheet`).
+Nothing else is exported. Not in the library: `Box`, `Stack`, `Grid`, `Container`, `Label`, `FieldLabel`, `Form`, `Spinner`, `Toast`/`Toaster`, `Alert`, `Banner`, `Breadcrumbs`, `Pagination`, `Stepper`, `DataGrid`, `DatePicker` / `DateRangePicker` (use `DateInput`, with `range` for two dates), `Drawer` (use `NavigationDrawer` / `BottomSheet`), `DropdownMenu` (use `Menu`), `Separator` (use `Divider`), `Sheet` (use `BottomSheet`).
 
 ## Component reference
 
@@ -97,9 +97,9 @@ Props marked \* are required. All components also take `className`, `style`, `re
 | `Switch` | `checked`/`defaultChecked`/`onCheckedChange(boolean)`, `name` | `<label><Switch defaultChecked /> Wi-Fi</label>` |
 | `RadioGroup` / `Radio` | group: `value`/`defaultValue`/`onValueChange(value)`, `name`; radio: `value`\* | `<RadioGroup aria-label="Plan" defaultValue="a"><label><Radio value="a" /> A</label></RadioGroup>` |
 | `Slider` | `label` or `aria-label`\*, `value`/`defaultValue` (number or number[]), `onValueChange(number)`, `min`, `max`, `step`, `showValue`, `format`, `getAriaLabel(index)` (names each handle of a range) | `<Slider label="Volume" defaultValue={50} />` |
-| `DateInput` | `value`/`defaultValue` `"YYYY-MM-DD" \| null`, `onValueChange`, `label` or `aria-label`\* | `<DateInput label="Due" value={d} onValueChange={setD} />` |
+| `DateInput` | `value`/`defaultValue` `"YYYY-MM-DD" \| null`, `onValueChange`, `label` or `aria-label`\*; `range` makes the value `{ start, end }` | `<DateInput label="Due" value={d} onValueChange={setD} />` |
 | `TimePicker` | `value`/`defaultValue` `"HH:mm" \| null`, `onValueChange`, `type: 'dial'\|'input'`, `hourCycle: 12\|24`, `label` or `aria-label`\*, `name` (own, not inside `Field`) | `<TimePicker label="Start" defaultValue="09:00" />` |
-| `Calendar` | `value`/`defaultValue` `"YYYY-MM-DD" \| null`, `onValueChange` | `<Calendar value={d} onValueChange={setD} />` |
+| `Calendar` | `value`/`defaultValue` `"YYYY-MM-DD" \| null`, `onValueChange`; `range` makes the value `{ start, end }` | `<Calendar value={d} onValueChange={setD} />` |
 | `PinInput` | `length`\*, `label` or `aria-label`\*, `value`/`onValueChange`, `onValueComplete`, `mask`, `validationType` | `<PinInput label="Code" length={6} />` |
 | `Field` | `name`, `validate`, `validationMode: 'onSubmit'\|'onBlur'\|'onChange'`, `invalid`, `disabled` | `<Field name="email"><Input label="Email" required /><FieldError /></Field>` |
 | `FieldDescription` / `FieldError` | FieldError `match` | `<FieldError match="valueMissing">Required</FieldError>` |
@@ -471,6 +471,7 @@ Overriding a component's CSS: target only its root class (`.avl-<component>`, e.
 | `<Badge badgeContent={3}>` | `<Badge count={3}>` |
 | `<Progress value={undefined} />` for loading / `<Spinner />` | `<Progress value={null} aria-label="Loading" />` (`type="circular"` for a ring) |
 | `<DateInput value={new Date()} />` | `value="2026-11-06"` (`"YYYY-MM-DD"` string) |
+| `<DateRangePicker>` / `<DateInput range value={[start, end]} />` / `{ from, to }` | `<DateInput range value={{ start: '2026-11-06', end: '2026-11-10' }} />` (same for `Calendar`) |
 | `<TimePicker value="7:30 PM" />` | `value="19:30"` |
 | `<Slider onValueChange={(e) => …e.target.value} />` | `onValueChange={(value) => …}` gets the number |
 | `<Input error helperText="…" />` | `<Field><Input … /><FieldDescription>…</FieldDescription><FieldError /></Field>` |

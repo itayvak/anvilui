@@ -85,3 +85,21 @@ export function checkName(
     if (props['aria-label'] || props['aria-labelledby']) return
     devError(`<${component}> has no accessible name. ${reason}`, example, doc)
 }
+
+/** A range `value` shaped like another library's: `[start, end]` (MUI) or `{ from, to }` (react-day-picker). */
+export function checkRangeValue(
+    value: unknown,
+    component: string,
+    doc: string
+) {
+    if (
+        value == null ||
+        (typeof value === 'object' && 'start' in value && 'end' in value)
+    )
+        return
+    devError(
+        `<${component} range> takes its value as { start, end } "YYYY-MM-DD" strings.`,
+        `<${component} range value={{ start: '2026-11-06', end: '2026-11-10' }} />`,
+        doc
+    )
+}

@@ -43,9 +43,9 @@ The same docs ship inside the package at `node_modules/anvilui/AGENTS.md` and `n
 - [Switch](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/switch.md): Switch (wrap in `<label>`)
 - [RadioGroup, Radio](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/radio-group.md): RadioGroup, Radio
 - [Slider](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/slider.md): Slider, single value or range
-- [DateInput](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/date-input.md): DateInput, typed or picked date (`"YYYY-MM-DD"`)
+- [DateInput](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/date-input.md): DateInput, typed or picked date (`"YYYY-MM-DD"`) or date range (`range`)
 - [TimePicker](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/time-picker.md): TimePicker, dial or typed time (`"HH:mm"`)
-- [Calendar](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/calendar.md): Calendar, a month grid
+- [Calendar](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/calendar.md): Calendar, a month grid for a date or a range
 - [PinInput](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/pin-input.md): PinInput, one box per character for codes
 
 ## Overlays and menus

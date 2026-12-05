@@ -66,9 +66,9 @@ createRoot(document.getElementById('root')!).render(
 | Display | `Avatar`, `AvatarGroup`, `Badge`, `Icon`, `Progress`, `Skeleton`, `Sticker`, `AnimatedNumber`, `Kbd` | [avatar](docs/avatar.md), [avatar-group](docs/avatar-group.md), [badge](docs/badge.md), [icons](docs/icons.md), [progress](docs/progress.md), [skeleton](docs/skeleton.md), [sticker](docs/sticker.md), [animated-number](docs/animated-number.md), [kbd](docs/kbd.md) |
 | Hooks | `useSnackbar` (toasts), `useConfetti`, `useAnvil` | [snackbar](docs/snackbar.md), [confetti](docs/confetti.md), [theming](docs/theming.md) |
 | Motion | `morph`, `morphBetween` | [morph.md](docs/morph.md) |
-| Types | `<Name>Props` for every component; `MaterialSymbol` (icon names), `ComponentColor`, `ComponentFillType`, `ColorProps`, `Theme`, `ThemePair`, `CreateThemeOptions`, `DesignTokens`, `Font`, `FontSize`, `Ease`, `EaseLength`, `ColorType`, `ColorModeSetting`, `TypographyType`, `TypographyTag`, `SnackbarOptions`, `ConfettiOptions`, `ConfettiOrigin`, `MorphOptions` | |
+| Types | `<Name>Props` for every component; `MaterialSymbol` (icon names), `ComponentColor`, `ComponentFillType`, `ColorProps`, `Theme`, `ThemePair`, `CreateThemeOptions`, `DesignTokens`, `Font`, `FontSize`, `Ease`, `EaseLength`, `ColorType`, `ColorModeSetting`, `TypographyType`, `TypographyTag`, `DateRange`, `SnackbarOptions`, `ConfettiOptions`, `ConfettiOrigin`, `MorphOptions` | |
 
-Nothing else is exported. Not in the library: `Box`, `Stack`, `Grid`, `Container`, `Label`, `FieldLabel`, `Form`, `Spinner`, `Toast`/`Toaster`, `Alert`, `Banner`, `Breadcrumbs`, `Pagination`, `Stepper`, `DataGrid`, `DatePicker` (use `DateInput`), `Drawer` (use `NavigationDrawer` / `BottomSheet`), `DropdownMenu` (use `Menu`), `Separator` (use `Divider`), `Sheet` (use `BottomSheet`).
+Nothing else is exported. Not in the library: `Box`, `Stack`, `Grid`, `Container`, `Label`, `FieldLabel`, `Form`, `Spinner`, `Toast`/`Toaster`, `Alert`, `Banner`, `Breadcrumbs`, `Pagination`, `Stepper`, `DataGrid`, `DatePicker` / `DateRangePicker` (use `DateInput`, with `range` for two dates), `Drawer` (use `NavigationDrawer` / `BottomSheet`), `DropdownMenu` (use `Menu`), `Separator` (use `Divider`), `Sheet` (use `BottomSheet`).
 
 ## Component reference
 
@@ -103,9 +103,9 @@ Props marked \* are required. All components also take `className`, `style`, `re
 | `Switch` | `checked`/`defaultChecked`/`onCheckedChange(boolean)`, `name` | `<label><Switch defaultChecked /> Wi-Fi</label>` |
 | `RadioGroup` / `Radio` | group: `value`/`defaultValue`/`onValueChange(value)`, `name`; radio: `value`\* | `<RadioGroup aria-label="Plan" defaultValue="a"><label><Radio value="a" /> A</label></RadioGroup>` |
 | `Slider` | `label` or `aria-label`\*, `value`/`defaultValue` (number or number[]), `onValueChange(number)`, `min`, `max`, `step`, `showValue`, `format`, `getAriaLabel(index)` (names each handle of a range) | `<Slider label="Volume" defaultValue={50} />` |
-| `DateInput` | `value`/`defaultValue` `"YYYY-MM-DD" \| null`, `onValueChange`, `label` or `aria-label`\* | `<DateInput label="Due" value={d} onValueChange={setD} />` |
+| `DateInput` | `value`/`defaultValue` `"YYYY-MM-DD" \| null`, `onValueChange`, `label` or `aria-label`\*; `range` makes the value `{ start, end }` | `<DateInput label="Due" value={d} onValueChange={setD} />` |
 | `TimePicker` | `value`/`defaultValue` `"HH:mm" \| null`, `onValueChange`, `type: 'dial'\|'input'`, `hourCycle: 12\|24`, `label` or `aria-label`\*, `name` (own, not inside `Field`) | `<TimePicker label="Start" defaultValue="09:00" />` |
-| `Calendar` | `value`/`defaultValue` `"YYYY-MM-DD" \| null`, `onValueChange` | `<Calendar value={d} onValueChange={setD} />` |
+| `Calendar` | `value`/`defaultValue` `"YYYY-MM-DD" \| null`, `onValueChange`; `range` makes the value `{ start, end }` | `<Calendar value={d} onValueChange={setD} />` |
 | `PinInput` | `length`\*, `label` or `aria-label`\*, `value`/`onValueChange`, `onValueComplete`, `mask`, `validationType` | `<PinInput label="Code" length={6} />` |
 | `Field` | `name`, `validate`, `validationMode: 'onSubmit'\|'onBlur'\|'onChange'`, `invalid`, `disabled` | `<Field name="email"><Input label="Email" required /><FieldError /></Field>` |
 | `FieldDescription` / `FieldError` | FieldError `match` | `<FieldError match="valueMissing">Required</FieldError>` |
@@ -477,6 +477,7 @@ Overriding a component's CSS: target only its root class (`.avl-<component>`, e.
 | `<Badge badgeContent={3}>` | `<Badge count={3}>` |
 | `<Progress value={undefined} />` for loading / `<Spinner />` | `<Progress value={null} aria-label="Loading" />` (`type="circular"` for a ring) |
 | `<DateInput value={new Date()} />` | `value="2026-11-06"` (`"YYYY-MM-DD"` string) |
+| `<DateRangePicker>` / `<DateInput range value={[start, end]} />` / `{ from, to }` | `<DateInput range value={{ start: '2026-11-06', end: '2026-11-10' }} />` (same for `Calendar`) |
 | `<TimePicker value="7:30 PM" />` | `value="19:30"` |
 | `<Slider onValueChange={(e) => …e.target.value} />` | `onValueChange={(value) => …}` gets the number |
 | `<Input error helperText="…" />` | `<Field><Input … /><FieldDescription>…</FieldDescription><FieldError /></Field>` |
@@ -2221,24 +2222,25 @@ export function Example() {
 
 # DateInput
 
-A text field for a date, typed in the user's locale format or picked from a calendar popup. **The value is a `"YYYY-MM-DD"` string, not a `Date`.**
+A text field for a date, typed in the user's locale format or picked from a calendar popup. **The value is a `"YYYY-MM-DD"` string, not a `Date`.** With `range`, it takes a start and an end date.
 
 ```ts
 import { DateInput } from 'anvilui'
-import type { DateInputProps } from 'anvilui'
+import type { DateInputProps, DateRange } from 'anvilui'
 ```
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` / `defaultValue` | `string \| null` | `null` | `"YYYY-MM-DD"`. |
 | `onValueChange` | `(value: string \| null) => void` | | `null` when cleared. |
+| `range` | `boolean` | `false` | Pick a start and an end date. `value` / `defaultValue` become `DateRange \| null` (`{ start, end }`, both `"YYYY-MM-DD"`, `start` ≤ `end`), and `onValueChange` gets one once both ends are set. |
 | `label` | `ReactNode` | | Either this or `aria-label`. |
 | `size` | `'small' \| 'normal'` | `'normal'` | |
-| `name` | `string` | | Submits `"YYYY-MM-DD"` with the form (also when the name comes from a `Field`). |
+| `name` | `string` | | Submits `"YYYY-MM-DD"` with the form (also when the name comes from a `Field`). A range submits `"YYYY-MM-DD/YYYY-MM-DD"`. |
 | `className`, `style` | | | On the wrapper; `ref` and other props go on the `<input>`. |
 | `disabled`, `required`, `id`, `onBlur` | | | On the `<input>`. |
 
-No `min` / `max` / disabled dates.
+No `min` / `max` / disabled dates. In the popup, clicking the month or year opens a list to jump to (see [Calendar](calendar.md)).
 
 ```tsx
 import { useState } from 'react'
@@ -2259,6 +2261,37 @@ export function Example() {
     )
 }
 ```
+
+## Range
+
+One field holds both dates ("11/06/2026 – 11/10/2026"). In the calendar, the first click sets the start and the second the end, in either order; the popup closes after the second. Typed text needs both dates, with anything between them.
+
+```tsx
+import { useState } from 'react'
+import { DateInput } from 'anvilui'
+import type { DateRange } from 'anvilui'
+
+export function Example() {
+    const [trip, setTrip] = useState<DateRange | null>({
+        start: '2026-11-06',
+        end: '2026-11-10',
+    })
+    return (
+        <form>
+            <DateInput
+                range
+                label="Trip"
+                value={trip}
+                onValueChange={setTrip}
+                name="trip"
+            />
+            {/* Submits trip=2026-11-06/2026-11-10 */}
+        </form>
+    )
+}
+```
+
+Not `[start, end]` or `{ from, to }`. Server side, `String(formData.get('trip')).split('/')` gives the two dates.
 
 Convert: `new Date(value + 'T00:00')` for a local `Date`; back with `date.toISOString().slice(0, 10)` (UTC) or format it yourself.
 
@@ -2312,20 +2345,21 @@ export function Example() {
 
 # Calendar
 
-A month grid to pick a date. **Values are `"YYYY-MM-DD"` strings.** Locale-aware (first weekday, names).
+A month grid to pick a date, or with `range` a start and an end date. **Values are `"YYYY-MM-DD"` strings.** Locale-aware (first weekday, names). Clicking the month or year in the header opens a list of months or years to jump to.
 
 ```ts
 import { Calendar } from 'anvilui'
-import type { CalendarProps } from 'anvilui'
+import type { CalendarProps, DateRange } from 'anvilui'
 ```
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` / `defaultValue` | `string \| null` | `null` | The grid shows this date's month, and moves when `value` changes. |
 | `onValueChange` | `(value: string) => void` | | |
+| `range` | `boolean` | `false` | Pick a start and an end date: the first click sets one end, the second the other. `value` / `defaultValue` become `DateRange \| null` (`{ start, end }`, `start` ≤ `end`), and `onValueChange` gets one after the second click. |
 | other | `<div>` props | | |
 
-No range selection, `min` / `max` or disabled dates. For a field with a popup calendar, use [DateInput](date-input.md).
+No `min` / `max` or disabled dates. For a field with a popup calendar, use [DateInput](date-input.md).
 
 ```tsx
 import { useState } from 'react'
@@ -2334,6 +2368,17 @@ import { Calendar } from 'anvilui'
 export function Example() {
     const [date, setDate] = useState<string | null>(null)
     return <Calendar value={date} onValueChange={setDate} />
+}
+```
+
+```tsx
+import { useState } from 'react'
+import { Calendar } from 'anvilui'
+import type { DateRange } from 'anvilui'
+
+export function Example() {
+    const [stay, setStay] = useState<DateRange | null>(null)
+    return <Calendar range value={stay} onValueChange={setStay} />
 }
 ```
 

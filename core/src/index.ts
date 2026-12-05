@@ -54,6 +54,7 @@ export type {
 
 export { Calendar } from './components/Calendar/Calendar'
 export type { CalendarProps } from './components/Calendar/Calendar'
+export type { DateRange } from './datetime'
 export { Carousel, CarouselItem } from './components/Carousel/Carousel'
 export type {
     CarouselProps,

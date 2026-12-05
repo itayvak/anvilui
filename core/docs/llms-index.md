@@ -36,9 +36,9 @@ One line per page. Start with [../AGENTS.md](../AGENTS.md). Paths are relative t
 - [switch.md](switch.md): Switch (wrap in `<label>`)
 - [radio-group.md](radio-group.md): RadioGroup, Radio
 - [slider.md](slider.md): Slider, single value or range
-- [date-input.md](date-input.md): DateInput, typed or picked date (`"YYYY-MM-DD"`)
+- [date-input.md](date-input.md): DateInput, typed or picked date (`"YYYY-MM-DD"`) or date range (`range`)
 - [time-picker.md](time-picker.md): TimePicker, dial or typed time (`"HH:mm"`)
-- [calendar.md](calendar.md): Calendar, a month grid
+- [calendar.md](calendar.md): Calendar, a month grid for a date or a range
 - [pin-input.md](pin-input.md): PinInput, one box per character for codes
 
 ## Overlays and menus

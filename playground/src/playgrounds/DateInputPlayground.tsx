@@ -1,11 +1,19 @@
 import { useState } from 'react'
-import { DateInput, Field, FieldError, Switch, Typography } from 'anvilui'
+import {
+    DateInput,
+    Field,
+    FieldError,
+    Switch,
+    Typography,
+    type DateRange,
+} from 'anvilui'
 import { Labeled, Row, Section, SelectControl } from '../ui'
 
 export function DateInputPlayground() {
     const [size, setSize] = useState<'normal' | 'small'>('normal')
     const [disabled, setDisabled] = useState(false)
     const [value, setValue] = useState<string | null>(null)
+    const [range, setRange] = useState<DateRange | null>(null)
 
     return (
         <Section title="Type a date, or pick one from the calendar">
@@ -43,6 +51,24 @@ export function DateInputPlayground() {
                     onValueChange={setValue}
                 />
                 <Typography>value: {String(value)}</Typography>
+            </Row>
+            <Row>
+                <DateInput
+                    range
+                    size={size}
+                    disabled={disabled}
+                    label="Range"
+                    defaultValue={{ start: '2026-11-06', end: '2026-11-10' }}
+                />
+                <DateInput
+                    range
+                    size={size}
+                    disabled={disabled}
+                    label="Controlled range"
+                    value={range}
+                    onValueChange={setRange}
+                />
+                <Typography>value: {JSON.stringify(range)}</Typography>
             </Row>
             <Row>
                 <Field disabled={disabled} invalid>

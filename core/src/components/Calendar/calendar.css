@@ -73,3 +73,129 @@
     background-color: var(--avl-color-primary);
     color: var(--avl-color-on-primary);
 }
+
+.avl-calendar-nav-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--avl-spacing-x10);
+    padding: 0 var(--avl-spacing-x1) 0 var(--avl-spacing-x2);
+    border: none;
+    border-radius: var(--avl-radius-full);
+    background-color: transparent;
+    color: var(--avl-color-on-surface);
+    font-family: var(--avl-font-main);
+    cursor: pointer;
+    transition:
+        background-color var(--avl-ease-length-short) linear,
+        transform 10ms;
+}
+
+.avl-calendar-nav-label:hover {
+    background-color: color-mix(
+        in srgb,
+        var(--avl-color-on-surface) 8%,
+        transparent
+    );
+}
+
+.avl-calendar-nav-label:active {
+    transform: scale(0.97);
+}
+
+.avl-calendar-nav-label .avl-icon {
+    font-size: 1.5em;
+    transition: transform var(--avl-ease-length-short) var(--avl-ease-out);
+}
+
+.avl-calendar-nav-label[aria-expanded='true'] .avl-icon {
+    transform: rotate(180deg);
+}
+
+/* While a month or year list is open, the arrows and the grid make way. The
+   grid keeps its space, so the popup doesn't change size. */
+.avl-calendar:not([data-view='day'])
+    :is(.avl-calendar-nav > .avl-icon-button, .avl-calendar-grid) {
+    visibility: hidden;
+}
+
+.avl-calendar-body {
+    position: relative;
+}
+
+.avl-calendar-list {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.avl-calendar-option {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--avl-spacing-x3);
+    min-height: var(--avl-spacing-x12);
+    padding: 0 var(--avl-spacing-x4);
+    border: none;
+    border-radius: var(--avl-radius-small);
+    background-color: transparent;
+    color: var(--avl-color-on-surface);
+    font-family: var(--avl-font-main);
+    font-size: var(--avl-font-size-body);
+    text-align: start;
+    cursor: pointer;
+    transition: background-color var(--avl-ease-length-short) linear;
+}
+
+.avl-calendar-option:hover {
+    background-color: color-mix(
+        in srgb,
+        var(--avl-color-on-surface) 8%,
+        transparent
+    );
+}
+
+.avl-calendar-option[aria-pressed='true'] {
+    background-color: var(--avl-color-tonal);
+    color: var(--avl-color-on-tonal);
+}
+
+/* keeps the labels lined up whether or not there's a check */
+.avl-calendar-option-check {
+    display: inline-flex;
+    width: var(--avl-spacing-x6);
+    font-size: 1.25em;
+}
+
+/* Range: a band behind the days, from the middle of the start day to the
+   middle of the end day, so the two ends stay round */
+.avl-calendar-grid td[data-range] {
+    position: relative;
+}
+
+.avl-calendar-grid td[data-range]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--avl-color-tonal);
+}
+
+.avl-calendar-grid td[data-range='start']::before {
+    inset-inline-start: 50%;
+}
+
+.avl-calendar-grid td[data-range='end']::before {
+    inset-inline-end: 50%;
+}
+
+/* above the band */
+.avl-calendar-grid td[data-range] .avl-calendar-day {
+    position: relative;
+}
+
+.avl-calendar-grid td[data-range] .avl-calendar-day:not([data-selected]) {
+    color: var(--avl-color-on-tonal);
+}
