@@ -50,6 +50,7 @@
             .avl-menubar .avl-menu-trigger,
             .avl-icon-button,
             .avl-card-clickable,
+            .avl-avatar-clickable,
             .avl-checkbox,
             .avl-radio,
             .avl-switch,
@@ -59,9 +60,9 @@
             .avl-accordion-item,
             .avl-navigation-rail-item-indicator,
             .avl-navigation-list-item,
-            .avl-chip,
             .avl-navigation-list-section-trigger,
             .avl-navigation-list-item-toggle,
+            .avl-chip,
             .avl-fab,
             .avl-fab-menu-item,
             .avl-kbd

@@ -24,24 +24,25 @@ The repo is an npm workspace with two packages:
 - **`core/`** is the `anvilui` package: components, styles, and the docs that ship with it.
 - **`playground/`** is a local app with an interactive page for every component. It uses `core/src` directly, so your changes show up instantly.
 
-Start the playground and open the URL it prints:
+Start the playground from the repo root and open the URL it prints:
 
 ```sh
-cd playground
 npm run dev
 ```
 
+That's the only process you need: the playground compiles `core/src` itself, so there's no separate build to keep running.
+
 ## Commands
 
-| Where         | Command              | What it does                                                    |
-| ------------- | -------------------- | --------------------------------------------------------------- |
-| root          | `npm run format`     | Formats everything with Prettier                                |
-| root          | `npm run docs:check` | Type-checks and renders every example in the docs               |
-| root          | `npm run docs:llms`  | Regenerates `public/llms.txt` and `llms-full.txt` from the docs |
-| `core/`       | `npm run build`      | Builds the package and its type definitions                     |
-| `core/`       | `npm run dev`        | Rebuilds the package on every change                            |
-| `playground/` | `npm run dev`        | Runs the playground                                             |
-| `playground/` | `npm run typecheck`  | Type-checks the playground against core's source                |
+| Where         | Command               | What it does                                                                         |
+| ------------- | --------------------- | ------------------------------------------------------------------------------------ |
+| root          | `npm run dev`         | Runs the playground                                                                  |
+| root          | `npm run format`      | Formats everything with Prettier                                                     |
+| root          | `npm run docs:check`  | Type-checks and renders every example in the docs                                    |
+| root          | `npm run docs:llms`   | Regenerates `public/llms.txt` and `llms-full.txt` from the docs                      |
+| `core/`       | `npm run build`       | Builds the package and its type definitions                                          |
+| `core/`       | `npm run build:watch` | Rebuilds `dist/` on every change (only for testing the built package in another app) |
+| `playground/` | `npm run typecheck`   | Type-checks the playground against core's source                                     |
 
 Using an AI coding agent? Most of them (Claude Code, Codex, Cursor, Copilot) read [AGENTS.md](AGENTS.md) at the repo root, which points them at the same rules and commands.
 

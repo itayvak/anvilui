@@ -31,21 +31,26 @@ const people: { name: string; img?: number; color?: ComponentColor }[] = [
 ]
 
 // A plain list, not a component: AvatarGroup counts its direct children
-function renderPeople(count: number) {
-    return people
-        .slice(0, count)
-        .map((person) => (
+function renderPeople(count: number, onClick?: (name: string) => void) {
+    return people.slice(0, count).map((person) => {
+        const shared = {
+            name: person.name,
+            color: person.color,
+            src: person.img
+                ? `https://i.pravatar.cc/150?img=${person.img}`
+                : undefined,
+        }
+        return onClick ? (
             <Avatar
                 key={person.name}
-                name={person.name}
-                color={person.color}
-                src={
-                    person.img
-                        ? `https://i.pravatar.cc/150?img=${person.img}`
-                        : undefined
-                }
+                {...shared}
+                clickable
+                onClick={() => onClick(person.name)}
             />
-        ))
+        ) : (
+            <Avatar key={person.name} {...shared} />
+        )
+    })
 }
 
 export function AvatarGroupPlayground() {
@@ -54,6 +59,7 @@ export function AvatarGroupPlayground() {
     const [max, setMax] = useState(5)
     const [count, setCount] = useState(9)
     const [fan, setFan] = useState(true)
+    const [picked, setPicked] = useState<string | null>(null)
 
     return (
         <>
@@ -98,6 +104,18 @@ export function AvatarGroupPlayground() {
                     >
                         {renderPeople(count)}
                     </AvatarGroup>
+                </Row>
+            </Section>
+            <Section title="Clickable">
+                <Row>
+                    <AvatarGroup aria-label="Team" size={size} max={max}>
+                        {renderPeople(count, setPicked)}
+                    </AvatarGroup>
+                </Row>
+                <Row>
+                    <Typography type="caption">
+                        {picked ? `Opened ${picked}` : 'Click an avatar'}
+                    </Typography>
                 </Row>
             </Section>
             <Section title="No limit">

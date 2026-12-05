@@ -72,6 +72,13 @@ body {
     gap: var(--avl-spacing-x3);
 }
 
+/* Text fields fill their container; side by side in a row, give them the
+   width they'd have in a narrow form */
+.pg-row > :is(.avl-input, .avl-field),
+.pg-select {
+    width: calc(var(--avl-spacing-x1) * 60);
+}
+
 .pg-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));

@@ -28,7 +28,7 @@ scripts/
 public/                           generated llms.txt / llms-full.txt (don't edit)
 ```
 
-The playground imports `anvilui` straight from `core/src`, so changes show up instantly. Run it with `npm run dev` in `playground/`.
+The playground imports `anvilui` straight from `core/src`, so changes show up instantly. Run it with `npm run dev` from the repo root.
 
 ## Checklist for a new component
 

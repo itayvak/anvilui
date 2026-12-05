@@ -1,5 +1,6 @@
 .avl-field {
-    display: inline-flex;
+    /* Block-level, so a full-width control inside it fills the row */
+    display: flex;
     flex-direction: column;
     gap: var(--avl-spacing-x1);
 }

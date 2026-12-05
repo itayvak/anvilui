@@ -18,6 +18,7 @@ export function AvatarPlayground() {
     const [size, setSize] = useState<(typeof sizes)[number]>('normal')
     const [color, setColor] = useState<(typeof colors)[number]>('primary')
     const [fill, setFill] = useState<(typeof fills)[number]>('filled')
+    const [clicks, setClicks] = useState(0)
 
     return (
         <>
@@ -76,6 +77,38 @@ export function AvatarPlayground() {
                 <Typography type="caption">
                     image, initials, one name, default icon, custom icon, custom
                     content
+                </Typography>
+            </Section>
+            <Section title="Clickable">
+                <Row>
+                    <Avatar
+                        clickable
+                        size={size}
+                        color={color}
+                        fillType={fill}
+                        name="Ada Lovelace"
+                        src="https://i.pravatar.cc/150?img=47"
+                        onClick={() => setClicks((n) => n + 1)}
+                    />
+                    <Avatar
+                        clickable
+                        size={size}
+                        color={color}
+                        fillType={fill}
+                        name="Grace Hopper"
+                        onClick={() => setClicks((n) => n + 1)}
+                    />
+                    <Avatar
+                        clickable
+                        disabled
+                        size={size}
+                        color={color}
+                        fillType={fill}
+                        name="Alan Turing"
+                    />
+                </Row>
+                <Typography type="caption">
+                    Clicked {clicks} times. The last one is disabled.
                 </Typography>
             </Section>
             <Section title="Broken image falls back">

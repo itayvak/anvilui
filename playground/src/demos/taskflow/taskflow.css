@@ -116,6 +116,10 @@
     flex: 1 1 calc(var(--avl-spacing-x1) * 50);
 }
 
+.tf-project-filter {
+    width: calc(var(--avl-spacing-x1) * 50);
+}
+
 .tf-task-group + .tf-task-group {
     margin-top: var(--avl-spacing-x4);
 }
@@ -198,10 +202,6 @@
     display: flex;
     flex-direction: column;
     gap: var(--avl-spacing-x4);
-}
-
-.tf-form .avl-input {
-    width: 100%;
 }
 
 .tf-form-row {

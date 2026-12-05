@@ -408,10 +408,6 @@
     gap: var(--avl-spacing-x3);
 }
 
-.am-reply-box .avl-input {
-    width: 100%;
-}
-
 .am-menu-row {
     width: 100%;
     border: none;
@@ -431,10 +427,6 @@
     display: flex;
     flex-direction: column;
     gap: var(--avl-spacing-x3);
-}
-
-.am-compose-form .avl-input {
-    width: 100%;
 }
 
 .am-compose-header {
@@ -479,10 +471,6 @@
     flex-direction: column;
     gap: var(--avl-spacing-x5);
     padding-top: var(--avl-spacing-x5);
-}
-
-.am-settings-panel .avl-input {
-    width: 100%;
 }
 
 .am-fieldset {

@@ -48,4 +48,4 @@ export function Example() {
 }
 ```
 
-The field is `width: 100%`-friendly: give the wrapper a width with `className` or put it in a grid.
+Full width by default (fills its container), like `Textarea`, `Select`, `Combobox`, `DateInput` and `TimePicker`. To narrow it, set a width on the wrapper: `style={{ width: 240 }}` or `className`.

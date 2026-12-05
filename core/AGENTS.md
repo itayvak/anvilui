@@ -87,7 +87,7 @@ Props marked \* are required. All components also take `className`, `style`, `re
 
 | Component | Key props | Usage |
 | --- | --- | --- |
-| `Input` | `label`, `size: 'small'\|'normal'`, `value`/`defaultValue`, `onValueChange(string)` or `onChange(event)`, input attrs | `<Input label="Email" type="email" value={v} onValueChange={setV} />` |
+| `Input` | `label`, `size: 'small'\|'normal'`, `value`/`defaultValue`, `onValueChange(string)` or `onChange(event)`, input attrs. Full width (so are `Textarea`, `Select`, `Combobox`, `DateInput`, `TimePicker`); narrow with `style={{ width: 240 }}` | `<Input label="Email" type="email" value={v} onValueChange={setV} />` |
 | `Textarea` | same as Input + `rows` | `<Textarea label="Bio" rows={4} />` |
 | `Select` | `items` (map or `{value,label}[]`), `value`/`defaultValue`/`onValueChange(value)`, `label`, `placeholder`, `multiple`, `name` | `<Select label="Fruit" items={fruits} defaultValue="apple">{…SelectItem}</Select>` |
 | `SelectItem` | `value`\*, children = label | `<SelectItem value="apple">Apple</SelectItem>` |
@@ -141,7 +141,7 @@ Props marked \* are required. All components also take `className`, `style`, `re
 
 | Component | Key props | Usage |
 | --- | --- | --- |
-| `Avatar` | `name` (or `aria-label`), `src`, `icon`, `size` (32/40/56px), `color` | `<Avatar name="Ada Lovelace" src={url} />` |
+| `Avatar` | `name` (or `aria-label`), `src`, `icon`, `size` (32/40/56px), `color`, `clickable` (a button: `onClick`, `disabled`) | `<Avatar name="Ada Lovelace" src={url} />` |
 | `AvatarGroup` | `max`, `size`, `fan`, `aria-label` | `<AvatarGroup max={3} aria-label="Team">{avatars}</AvatarGroup>` |
 | `Badge` | `count` (omit for dot, 0 hides), `max`, `color` ('error'), wraps children | `<Badge count={3}><IconButton icon="mail" aria-label="Mail, 3 new" /></Badge>` |
 | `Icon` | `name`\* | `<Icon name="star" />` |
@@ -466,6 +466,7 @@ Overriding a component's CSS: target only its root class (`.avl-<component>`, e.
 | `<NavigationListSection title="Guides" collapsible>` | `<NavigationListSection label="Guides">` (always collapsible; `defaultOpen={false}` to start closed) |
 | `<ListItem>Text</ListItem>` / `primary=` / `secondary=` | `<ListItem label="Text" description="More" />` |
 | `<ListItem onClick={…} />` expecting a button | `<ListItem label="…" render={<button type="button" onClick={…} />} />` |
+| `<Avatar onClick={…} />` or `<Avatar render={<button />} />` | `<Avatar clickable name="…" onClick={…} />` |
 | `<CardHeader>`, `<CardFooter>`, `<CardDescription>` | `<CardTitle>`, `<CardActions>`, `<CardContent>` |
 | `<Badge badgeContent={3}>` | `<Badge count={3}>` |
 | `<Progress value={undefined} />` for loading / `<Spinner />` | `<Progress value={null} aria-label="Loading" />` (`type="circular"` for a ring) |

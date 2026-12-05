@@ -27,7 +27,7 @@
     ],
     "scripts": {
         "build": "tsup && tsc -p tsconfig.build.json",
-        "dev": "tsup --watch",
+        "build:watch": "tsup --watch",
         "prepublishOnly": "npm run build"
     },
     "dependencies": {

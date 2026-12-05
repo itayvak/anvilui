@@ -213,6 +213,7 @@ export function TasksPage({
                         value={project}
                         onValueChange={(value) => setProject(value ?? 'all')}
                         aria-label="Project"
+                        className="tf-project-filter"
                     >
                         {Object.entries(projectFilter).map(([id, name]) => (
                             <SelectItem key={id} value={id}>

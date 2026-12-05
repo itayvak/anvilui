@@ -90,9 +90,9 @@ export function PopoverPlayground() {
                             aria-label="Ada Lovelace"
                             render={
                                 <Avatar
+                                    clickable
                                     name="Ada Lovelace"
                                     size="big"
-                                    render={<button type="button" />}
                                 />
                             }
                         />

@@ -7,6 +7,7 @@
         "playground"
     ],
     "scripts": {
+        "dev": "npm run dev -w playground",
         "format": "npx prettier . --write",
         "docs:llms": "node scripts/build-llms.mjs",
         "docs:check": "node scripts/check-docs.mjs"

@@ -12,7 +12,8 @@
     box-shadow: 0 0 0 2px var(--avl-avatar-group-ring);
     transition:
         margin var(--avl-ease-length-normal) var(--avl-ease-out),
-        translate var(--avl-ease-length-normal) var(--avl-ease-out);
+        translate var(--avl-ease-length-normal) var(--avl-ease-out),
+        transform var(--avl-ease-length-normal) var(--avl-ease-out);
 }
 
 /* Each one tucks a quarter of the way under the one before */

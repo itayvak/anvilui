@@ -6,7 +6,8 @@
     display: inline-flex;
     box-sizing: border-box;
     min-width: 0;
-    width: 240px;
+    /* Fills its container; set a width on it (className/style) to narrow it */
+    width: 100%;
     height: var(--avl-spacing-x14);
     cursor: text;
 }
