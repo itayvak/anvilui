@@ -14,7 +14,7 @@ steps:
           # One install for core and the playground (npm workspaces)
           - npm ci
 
-    - name: format
+    - name: check format
       image: node:24
       commands:
           - npx prettier . --check
@@ -30,7 +30,7 @@ steps:
       commands:
           - npm run build -w core
 
-    - name: docs
+    - name: check docs
       image: node:24
       commands:
           # Every docs example type-checks and renders
