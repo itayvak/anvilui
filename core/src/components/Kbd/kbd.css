@@ -15,7 +15,7 @@
     color: var(--avl-color-on-surface);
     font-family: var(--avl-font-mono);
     font-size: var(--avl-font-size-label-small);
-    font-weight: 500;
+    font-weight: var(--avl-font-weight-medium);
     line-height: 1;
     white-space: nowrap;
     vertical-align: middle;

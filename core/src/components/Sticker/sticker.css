@@ -11,7 +11,7 @@
     color: var(--avl-nested-color-on-main);
     font-family: var(--avl-font-title);
     font-size: var(--avl-font-size-label);
-    font-weight: 700;
+    font-weight: var(--avl-font-weight-bold);
     line-height: 1.2;
     white-space: nowrap;
     /* Faint while flat on the page; see :hover for the lifted one */
