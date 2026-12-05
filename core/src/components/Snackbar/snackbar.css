@@ -140,6 +140,7 @@
     color: inherit;
     font: inherit;
     font-size: var(--avl-font-size-label);
+    font-weight: var(--avl-font-weight-medium);
     cursor: pointer;
     transition: background-color var(--avl-ease-length-short) linear;
 }

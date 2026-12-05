@@ -17,6 +17,7 @@
     color: var(--avl-color-on-background);
     font-family: var(--avl-font-main);
     font-size: var(--avl-font-size-label);
+    font-weight: var(--avl-font-weight-medium);
     text-align: start;
     cursor: pointer;
     transition:

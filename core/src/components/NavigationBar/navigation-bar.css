@@ -89,6 +89,7 @@
     max-width: 100%;
     overflow: hidden;
     font-size: var(--avl-font-size-label-small);
+    font-weight: var(--avl-font-weight-medium);
     white-space: nowrap;
     text-overflow: ellipsis;
 }

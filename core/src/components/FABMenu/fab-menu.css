@@ -72,6 +72,7 @@
     background-color: var(--avl-nested-color-main);
     color: var(--avl-nested-color-on-main);
     font-size: var(--avl-font-size-label-large);
+    font-weight: var(--avl-font-weight-medium);
     white-space: nowrap;
     cursor: pointer;
     user-select: none;

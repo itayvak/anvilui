@@ -117,6 +117,7 @@
     background: none;
     color: inherit;
     font: inherit;
+    font-weight: var(--avl-font-weight-medium);
     white-space: nowrap;
     cursor: pointer;
     transition:

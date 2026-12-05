@@ -175,6 +175,11 @@ Hover and press states mix the two colors rather than introducing new ones:
 - **Press feedback:** a slight `scale()` on `:active` (0.95–0.99), with `transition: 10ms`. Add the class to the reduced-motion list in [global.css](core/src/components/AnvilRoot/global.css).
 - **Focus:** the global `:focus-visible` ring applies automatically. Don't remove `outline` without replacing it with something equally visible.
 - **Small controls** (checkbox, radio) get an invisible `::after` hit area of at least 40px (`--avl-spacing-x10`).
+- **Font weight** follows Material 3's type roles:
+    - `regular`: body text and titles (headings, dialog and sheet titles). Titles stand out through `--avl-font-title` and their size, not weight.
+    - `medium`: short labels on controls and compact elements (button, chip and tab labels, nav items, badges), and small titles set at a label size (`NavigationDrawerTitle`).
+    - `semibold`: the current or selected item where the layout allows a wider label (`[aria-current='page']` nav items; key it off the state attribute), and headers over a group of items (table column headers, `NavigationList` sections).
+    - `bold`: rarely, for a few words that must stand out in a small space (`Sticker`).
 - **Transitions** use the ease tokens, so reduced motion turns them off for free.
 
 ## Accessibility (required, not optional)

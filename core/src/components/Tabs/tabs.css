@@ -21,6 +21,7 @@
     color: var(--avl-color-on-surface);
     font-family: inherit;
     font-size: var(--avl-font-size-label);
+    font-weight: var(--avl-font-weight-medium);
     white-space: nowrap;
     cursor: pointer;
     transition: color var(--avl-ease-length-short) linear;

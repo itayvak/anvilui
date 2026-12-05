@@ -195,7 +195,7 @@
     color: inherit;
     font-family: var(--avl-font-main);
     font-size: var(--avl-font-size-label);
-    font-weight: var(--avl-font-weight-bold);
+    font-weight: var(--avl-font-weight-semibold);
     text-align: start;
     cursor: pointer;
     transition:
