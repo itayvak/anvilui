@@ -21,6 +21,7 @@ import { DividerPlayground } from './DividerPlayground'
 import { FABMenuPlayground } from './FABMenuPlayground'
 import { FABPlayground } from './FABPlayground'
 import { FieldPlayground } from './FieldPlayground'
+import { FileInputPlayground } from './FileInputPlayground'
 import { FloatingToolbarPlayground } from './FloatingToolbarPlayground'
 import { HoldButtonPlayground } from './HoldButtonPlayground'
 import { IconButtonPlayground } from './IconButtonPlayground'
@@ -80,6 +81,7 @@ export const playgrounds: Record<string, ComponentType> = {
     FAB: FABPlayground,
     FABMenu: FABMenuPlayground,
     Field: FieldPlayground,
+    FileInput: FileInputPlayground,
     FloatingToolbar: FloatingToolbarPlayground,
     HoldButton: HoldButtonPlayground,
     Icon: IconPlayground,

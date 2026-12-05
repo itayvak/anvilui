@@ -1,0 +1,354 @@
+/* The whole field is the drop target; the files and the prompt sit inside it */
+.avl-file-input {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--avl-spacing-x3);
+    box-sizing: border-box;
+    min-width: 0;
+    /* Fills its container, like Input */
+    width: 100%;
+    padding: var(--avl-spacing-x3);
+    border: var(--avl-outline-size) dashed var(--avl-color-outline);
+    border-radius: var(--avl-radius-large);
+    color: var(--avl-color-on-background);
+    cursor: pointer;
+    transition:
+        background-color var(--avl-ease-length-short) linear,
+        border-color var(--avl-ease-length-short) linear,
+        transform var(--avl-ease-length-normal) var(--avl-ease-out);
+}
+
+.avl-file-input:hover:not([data-disabled]) {
+    border-color: var(--avl-color-on-background);
+    background-color: color-mix(
+        in srgb,
+        var(--avl-color-on-background) 3%,
+        transparent
+    );
+}
+
+/* The input itself is hidden, so the field shows its focus ring */
+.avl-file-input:has(.avl-file-input-control:focus-visible) {
+    outline: 3px solid
+        color-mix(
+            in srgb,
+            var(--avl-color-primary) 50%,
+            var(--avl-color-on-background) 50%
+        );
+    outline-offset: 2px;
+}
+
+.avl-file-input[data-dragging] {
+    border-style: solid;
+    border-color: var(--avl-color-primary);
+    background-color: color-mix(
+        in srgb,
+        var(--avl-color-primary-container) 60%,
+        transparent
+    );
+    transform: scale(1.01);
+}
+
+/* Invalid: Base UI Field sets data-invalid; aria-invalid works standalone */
+.avl-file-input:has(
+    .avl-file-input-control:is([data-invalid], [aria-invalid='true'])
+) {
+    border-color: var(--avl-color-error);
+}
+
+.avl-file-input[data-disabled] {
+    opacity: var(--avl-disabled-opacity);
+    cursor: default;
+}
+
+/* Visually hidden, but still focusable and read by screen readers */
+.avl-file-input-control {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    opacity: 0;
+}
+
+/* The prompt: the input's label, so a click anywhere on it opens the picker */
+.avl-file-input-prompt {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--avl-spacing-x3);
+    min-height: calc(var(--avl-spacing-x10) * 3);
+    min-width: 0;
+    text-align: center;
+    cursor: inherit;
+}
+
+.avl-file-input-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--avl-spacing-x12);
+    height: var(--avl-spacing-x12);
+    border-radius: var(--avl-radius-full);
+    background-color: var(--avl-color-primary-container);
+    color: var(--avl-color-on-primary-container);
+    font-size: var(--avl-font-size-h5);
+    transition:
+        width var(--avl-ease-length-normal) var(--avl-ease-out),
+        height var(--avl-ease-length-normal) var(--avl-ease-out),
+        background-color var(--avl-ease-length-short) linear,
+        color var(--avl-ease-length-short) linear;
+}
+
+.avl-file-input[data-dragging] .avl-file-input-icon {
+    background-color: var(--avl-color-primary);
+    color: var(--avl-color-on-primary);
+}
+
+.avl-file-input-label {
+    min-width: 0;
+    font-size: var(--avl-font-size-body);
+    font-weight: var(--avl-font-weight-medium);
+}
+
+/* With files, the prompt shrinks to one row under them, like a text button */
+.avl-file-input[data-filled] .avl-file-input-prompt {
+    flex: none;
+    flex-direction: row;
+    gap: var(--avl-spacing-x2);
+    min-height: var(--avl-spacing-x10);
+    border-radius: var(--avl-radius-full);
+    color: var(--avl-color-primary);
+    transition: background-color var(--avl-ease-length-short) linear;
+}
+
+.avl-file-input[data-filled]:not([data-disabled]) .avl-file-input-prompt:hover {
+    background-color: color-mix(
+        in srgb,
+        var(--avl-color-primary) 8%,
+        transparent
+    );
+}
+
+.avl-file-input[data-filled] .avl-file-input-icon {
+    width: var(--avl-spacing-x6);
+    height: var(--avl-spacing-x6);
+    font-size: var(--avl-font-size-body);
+}
+
+/* The picked files */
+.avl-file-input-list {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(calc(var(--avl-spacing-x20) * 2.5), 1fr)
+    );
+    gap: var(--avl-spacing-x2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.avl-file-input-card {
+    display: flex;
+    align-items: center;
+    gap: var(--avl-spacing-x3);
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--avl-spacing-x2);
+    border-radius: var(--avl-radius-medium);
+    background-color: var(--avl-color-container);
+    color: var(--avl-color-on-container);
+    cursor: default;
+    transition:
+        opacity var(--avl-ease-length-normal) linear,
+        scale var(--avl-ease-length-normal) var(--avl-ease-out);
+}
+
+@starting-style {
+    .avl-file-input-card {
+        opacity: 0;
+        scale: 0.9;
+    }
+}
+
+/* An image's thumbnail, or an icon on a tinted square */
+.avl-file-input-card-preview {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--avl-spacing-x12);
+    height: var(--avl-spacing-x12);
+    overflow: hidden;
+    border-radius: var(--avl-radius-small);
+    background-color: var(--avl-color-primary-container);
+    color: var(--avl-color-on-primary-container);
+    font-size: var(--avl-font-size-h5);
+}
+
+.avl-file-input-card-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avl-file-input-card-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.avl-file-input-card-name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--avl-font-size-label);
+    font-weight: var(--avl-font-weight-medium);
+}
+
+.avl-file-input-card-size {
+    color: var(--avl-color-on-background-muted);
+    font-size: var(--avl-font-size-label-small);
+}
+
+/* Small: one row, as tall as an Input, with the files as chips */
+.avl-file-input-size-small {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--avl-spacing-x2);
+    min-height: var(--avl-spacing-x14);
+    padding: var(--avl-spacing-x2) var(--avl-spacing-x3);
+    border-radius: var(--avl-radius-small);
+}
+
+.avl-file-input-size-small .avl-file-input-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--avl-spacing-x2);
+    min-width: 0;
+}
+
+.avl-file-input-chip-item {
+    display: flex;
+    min-width: 0;
+    cursor: default;
+}
+
+.avl-file-input-chip-item .avl-input-chip {
+    max-width: 100%;
+}
+
+.avl-file-input-chip-name {
+    max-width: calc(var(--avl-spacing-x20) * 2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.avl-file-input-size-small .avl-file-input-prompt,
+.avl-file-input-size-small[data-filled] .avl-file-input-prompt {
+    flex: 1 0 auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--avl-spacing-x2);
+    min-height: var(--avl-spacing-x8);
+    padding-inline: var(--avl-spacing-x1);
+    text-align: start;
+}
+
+.avl-file-input-size-small .avl-file-input-icon,
+.avl-file-input-size-small[data-filled] .avl-file-input-icon {
+    width: auto;
+    height: auto;
+    background-color: transparent;
+    color: inherit;
+    font-size: var(--avl-font-size-h6);
+}
+
+.avl-file-input-size-small:not([data-filled]) .avl-file-input-label {
+    font-weight: var(--avl-font-weight-regular);
+}
+
+/* "+N": the files past the first three, opening the full list */
+.avl-file-input-more-item {
+    display: flex;
+    min-width: 0;
+}
+
+.avl-file-input-size-normal .avl-file-input-more {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: var(--avl-spacing-x2) var(--avl-spacing-x4);
+    border: none;
+    border-radius: var(--avl-radius-full);
+    background-color: var(--avl-color-primary-container);
+    color: var(--avl-color-on-primary-container);
+    font-family: var(--avl-font-title);
+    font-size: var(--avl-font-size-body);
+    cursor: pointer;
+    transition:
+        background-color var(--avl-ease-length-short) linear,
+        transform 100ms var(--avl-ease-out);
+}
+
+.avl-file-input-size-normal .avl-file-input-more:hover:not(:disabled) {
+    background-color: color-mix(
+        in srgb,
+        var(--avl-color-primary-container) 90%,
+        var(--avl-color-on-primary-container) 10%
+    );
+}
+
+.avl-file-input-size-normal .avl-file-input-more:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.avl-file-input-size-normal .avl-file-input-more:disabled {
+    cursor: default;
+}
+
+/* The full list. The long selector beats popover.css's padding rule. */
+.avl-file-input-popup.avl-popover-popup.avl-menu-popup:not(
+        :has(> .avl-menu-group)
+    ) {
+    gap: var(--avl-spacing-x3);
+    width: min(
+        calc(var(--avl-spacing-x20) * 4),
+        calc(100vw - var(--avl-spacing-x8))
+    );
+    max-width: none;
+}
+
+.avl-popover-title.avl-file-input-popup-title {
+    padding-inline: var(--avl-spacing-x1);
+    font-size: var(--avl-font-size-label-large);
+    font-weight: var(--avl-font-weight-medium);
+}
+
+.avl-file-input-popup-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--avl-spacing-x2);
+    max-height: calc(var(--avl-spacing-x20) * 4);
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    overscroll-behavior: contain;
+}
+
+/* Cards keep their size instead of squeezing to fit the scroll area */
+.avl-file-input-popup-list .avl-file-input-card {
+    flex-shrink: 0;
+}

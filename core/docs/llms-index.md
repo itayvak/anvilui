@@ -40,6 +40,7 @@ One line per page. Start with [../AGENTS.md](../AGENTS.md). Paths are relative t
 - [time-picker.md](time-picker.md): TimePicker, dial or typed time (`"HH:mm"`)
 - [calendar.md](calendar.md): Calendar, a month grid for a date or a range
 - [pin-input.md](pin-input.md): PinInput, one box per character for codes
+- [file-input.md](file-input.md): FileInput, a drop zone that shows the picked files inside it (`File[]` value, `multiple`, `accept`)
 
 ## Overlays and menus
 

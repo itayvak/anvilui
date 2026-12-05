@@ -56,4 +56,4 @@ export function Example() {
 }
 ```
 
-Works with `Input`, `Textarea`, `DateInput`, `Select`, `Combobox`, `Checkbox`, `Switch`, `RadioGroup`, `Slider`. A required checkbox: `<Field name="terms"><label><Checkbox required /> I accept</label><FieldError match="valueMissing">Please accept the terms.</FieldError></Field>`. On a plain `<form>`, a custom `validate` only blocks submit after it has run: use `validationMode="onBlur"` or `"onChange"` (see [forms.md](forms.md)). Base UI docs: `node_modules/@base-ui/react/docs/react/components/field.md`.
+Works with `Input`, `Textarea`, `DateInput`, `Select`, `Combobox`, `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `FileInput`. A required checkbox: `<Field name="terms"><label><Checkbox required /> I accept</label><FieldError match="valueMissing">Please accept the terms.</FieldError></Field>`. On a plain `<form>`, a custom `validate` only blocks submit after it has run: use `validationMode="onBlur"` or `"onChange"` (see [forms.md](forms.md)). Base UI docs: `node_modules/@base-ui/react/docs/react/components/field.md`.

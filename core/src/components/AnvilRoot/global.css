@@ -66,6 +66,8 @@
             .avl-chip,
             .avl-fab,
             .avl-fab-menu-item,
+            .avl-file-input,
+            .avl-file-input-more,
             .avl-kbd
         ) {
         transform: none !important;

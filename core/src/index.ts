@@ -115,6 +115,9 @@ export type {
     FieldErrorProps,
 } from './components/Field/Field'
 
+export { FileInput } from './components/FileInput/FileInput'
+export type { FileInputProps } from './components/FileInput/FileInput'
+
 export { Icon } from './components/Icon/Icon'
 export type { IconProps } from './components/Icon/Icon'
 

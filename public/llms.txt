@@ -47,6 +47,7 @@ The same docs ship inside the package at `node_modules/anvilui/AGENTS.md` and `n
 - [TimePicker](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/time-picker.md): TimePicker, dial or typed time (`"HH:mm"`)
 - [Calendar](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/calendar.md): Calendar, a month grid for a date or a range
 - [PinInput](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/pin-input.md): PinInput, one box per character for codes
+- [FileInput](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/file-input.md): FileInput, a drop zone that shows the picked files inside it (`File[]` value, `multiple`, `accept`)
 
 ## Overlays and menus
 

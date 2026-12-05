@@ -9,7 +9,7 @@
 3. **No `asChild`.** Use `render`: `<DialogTrigger render={<Button />}>Open</DialogTrigger>`. Trigger and Close parts render bare, unstyled buttons without it.
 4. **No `variant`.** Style is `fillType: 'filled' | 'outlined' | 'text'`; color is `color: 'primary' | 'tonal' | 'success' | 'warning' | 'error' | 'container' | 'surface'`. No `secondary` / `destructive` / `ghost`.
 5. **Icons are strings** (Material Symbols names): `startIcon="add"`, `<IconButton icon="delete" aria-label="Delete" />`, `<Icon name="home" />`. Don't pass icon components.
-6. Callbacks get **values, not events**: `onValueChange(value)`, `onCheckedChange(checked)`, `onOpenChange(open)`, `onPressedChange(pressed)`. No `onChange` except on `Input`/`Textarea` (native).
+6. Callbacks get **values, not events**: `onValueChange(value)`, `onCheckedChange(checked)`, `onOpenChange(open)`, `onPressedChange(pressed)`. No `onChange` except on `Input`/`Textarea`/`FileInput` (native).
 7. `Checkbox`, `Switch`, `Radio` have **no `label` prop**: wrap them in `<label>`. Most other controls take `label`.
 8. Titles and text often go in **`label`, not children**: `AppBar`, `ListItem`, `Tooltip`, nav items, `Input`, `Select`, `Slider`, `Progress`.
 9. Icon-only controls require `aria-label` (`IconButton`, `FAB` without `label`, icon `Toggle`, `Slider`/`Progress` without `label`, `Search`, `Carousel`). Groups and navigation need one too: `ToggleGroup`, `RadioGroup` (or a `<fieldset>` with `<legend>`), `FloatingToolbar`, `AvatarGroup`, `NavigationBar`/`Rail`/`List`.
@@ -52,7 +52,7 @@ createRoot(document.getElementById('root')!).render(
 | Root & theme | `AnvilRoot`, `useAnvil`, `AnvilContext`, `createTheme`, `createThemeFromImage`, `baseLightTheme`, `baseDarkTheme`, `monochromeLightTheme`, `monochromeDarkTheme`, `baseDesignTokens` | [theming.md](docs/theming.md) |
 | Buttons | `Button`, `IconButton`, `SplitButton`, `HoldButton`, `Toggle`, `ToggleGroup`, `ToggleGroupItem`, `FAB`, `FABMenu`, `FABMenuItem` | [button](docs/button.md), [icon-button](docs/icon-button.md), [split-button](docs/split-button.md), [hold-button](docs/hold-button.md), [toggle](docs/toggle.md), [toggle-group](docs/toggle-group.md), [fab](docs/fab.md), [fab-menu](docs/fab-menu.md) |
 | Chips | `Chip`, `FilterChip`, `InputChip` | [chip.md](docs/chip.md) |
-| Form controls | `Input`, `Textarea`, `Select`, `SelectItem`, `Combobox`, `ComboboxItem`, `Search`, `SearchItem`, `Checkbox`, `Switch`, `RadioGroup`, `Radio`, `Slider`, `DateInput`, `TimePicker`, `Calendar`, `PinInput`, `Field`, `FieldDescription`, `FieldError` | [forms.md](docs/forms.md) + one page each |
+| Form controls | `Input`, `Textarea`, `Select`, `SelectItem`, `Combobox`, `ComboboxItem`, `Search`, `SearchItem`, `Checkbox`, `Switch`, `RadioGroup`, `Radio`, `Slider`, `DateInput`, `TimePicker`, `Calendar`, `PinInput`, `FileInput`, `Field`, `FieldDescription`, `FieldError` | [forms.md](docs/forms.md) + one page each |
 | Overlays | `Dialog`(+`Trigger`, `Popup`, `Title`, `Description`, `Actions`, `Close`), `BottomSheet`(+`Trigger`, `Popup`, `Title`, `Description`, `Close`), `Popover`(+`Trigger`, `Popup`, `Title`, `Description`, `Close`), `PreviewCard`(+`Trigger`, `Popup`), `Tooltip` | [dialog](docs/dialog.md), [bottom-sheet](docs/bottom-sheet.md), [popover](docs/popover.md), [preview-card](docs/preview-card.md), [tooltip](docs/tooltip.md) |
 | Menus | `Menu`, `MenuTrigger`, `MenuPopup`, `MenuItem`, `MenuGroup`, `MenuSubmenu`, `MenuSubmenuTrigger`, `ContextMenu`, `ContextMenuTrigger`, `Menubar` | [menu](docs/menu.md), [context-menu](docs/context-menu.md), [menubar](docs/menubar.md) |
 | Navigation | `AppBar`, `NavigationBar`(+`Item`), `NavigationRail`(+`Toggle`, `Item`), `NavigationList`(+`Item`, `Section`), `NavigationDrawer`(+`Trigger`, `Popup`, `Title`, `Item`), `Tabs`, `TabsList`, `TabsTab`, `TabsPanel`, `FloatingToolbar`(+`Button`, `Separator`) | [app-bar](docs/app-bar.md), [navigation-bar](docs/navigation-bar.md), [navigation-rail](docs/navigation-rail.md), [navigation-list](docs/navigation-list.md), [navigation-drawer](docs/navigation-drawer.md), [tabs](docs/tabs.md), [floating-toolbar](docs/floating-toolbar.md) |
@@ -62,7 +62,7 @@ createRoot(document.getElementById('root')!).render(
 | Motion | `morph`, `morphBetween` | [morph.md](docs/morph.md) |
 | Types | `<Name>Props` for every component; `MaterialSymbol` (icon names), `ComponentColor`, `ComponentFillType`, `ColorProps`, `Theme`, `ThemePair`, `CreateThemeOptions`, `DesignTokens`, `Font`, `FontSize`, `Ease`, `EaseLength`, `ColorType`, `ColorModeSetting`, `TypographyType`, `TypographyTag`, `DateRange`, `SnackbarOptions`, `ConfettiOptions`, `ConfettiOrigin`, `MorphOptions` | |
 
-Nothing else is exported. Not in the library: `Box`, `Stack`, `Grid`, `Container`, `Label`, `FieldLabel`, `Form`, `Spinner`, `Toast`/`Toaster`, `Alert`, `Banner`, `Breadcrumbs`, `Pagination`, `Stepper`, `DataGrid`, `DatePicker` / `DateRangePicker` (use `DateInput`, with `range` for two dates), `Drawer` (use `NavigationDrawer` / `BottomSheet`), `DropdownMenu` (use `Menu`), `Separator` (use `Divider`), `Sheet` (use `BottomSheet`).
+Nothing else is exported. Not in the library: `Box`, `Stack`, `Grid`, `Container`, `Label`, `FieldLabel`, `Form`, `Spinner`, `Toast`/`Toaster`, `Alert`, `Banner`, `Breadcrumbs`, `Pagination`, `Stepper`, `DataGrid`, `Dropzone` / `FileUpload` (use `FileInput`), `DatePicker` / `DateRangePicker` (use `DateInput`, with `range` for two dates), `Drawer` (use `NavigationDrawer` / `BottomSheet`), `DropdownMenu` (use `Menu`), `Separator` (use `Divider`), `Sheet` (use `BottomSheet`).
 
 ## Component reference
 
@@ -101,6 +101,7 @@ Props marked \* are required. All components also take `className`, `style`, `re
 | `TimePicker` | `value`/`defaultValue` `"HH:mm" \| null`, `onValueChange`, `type: 'dial'\|'input'`, `hourCycle: 12\|24`, `label` or `aria-label`\*, `name` (own, not inside `Field`) | `<TimePicker label="Start" defaultValue="09:00" />` |
 | `Calendar` | `value`/`defaultValue` `"YYYY-MM-DD" \| null`, `onValueChange`; `range` makes the value `{ start, end }` | `<Calendar value={d} onValueChange={setD} />` |
 | `PinInput` | `length`\*, `label` or `aria-label`\*, `value`/`onValueChange`, `onValueComplete`, `mask`, `validationType` | `<PinInput label="Code" length={6} />` |
+| `FileInput` | `value`/`defaultValue` `File[]`, `onValueChange(File[])`, `multiple` (picks add to the list), `accept` (also filters drops), `label`, `size: 'small'\|'normal'` (cards or chips inside the field; past `maxShown` (default 3), a "+N" popup lists all), `getCountLabel(n)`, `name`, `required` | `<FileInput multiple accept="image/*" value={files} onValueChange={setFiles} />` |
 | `Field` | `name`, `validate`, `validationMode: 'onSubmit'\|'onBlur'\|'onChange'`, `invalid`, `disabled` | `<Field name="email"><Input label="Email" required /><FieldError /></Field>` |
 | `FieldDescription` / `FieldError` | FieldError `match` | `<FieldError match="valueMissing">Required</FieldError>` |
 
@@ -473,6 +474,7 @@ Overriding a component's CSS: target only its root class (`.avl-<component>`, e.
 | `<DateInput value={new Date()} />` | `value="2026-11-06"` (`"YYYY-MM-DD"` string) |
 | `<DateRangePicker>` / `<DateInput range value={[start, end]} />` / `{ from, to }` | `<DateInput range value={{ start: '2026-11-06', end: '2026-11-10' }} />` (same for `Calendar`) |
 | `<TimePicker value="7:30 PM" />` | `value="19:30"` |
+| `<Dropzone onDrop={(files) => …}>` / `<input type="file" onChange={(e) => e.target.files}>` | `<FileInput multiple value={files} onValueChange={setFiles} />` (gets the whole `File[]` list) |
 | `<Slider onValueChange={(e) => …e.target.value} />` | `onValueChange={(value) => …}` gets the number |
 | `<Input error helperText="…" />` | `<Field><Input … /><FieldDescription>…</FieldDescription><FieldError /></Field>` |
 | `<Button>` inside `<form>` not submitting | `<Button type="submit">` (default is `type="button"`) |
@@ -484,7 +486,7 @@ Overriding a component's CSS: target only its root class (`.avl-<component>`, e.
 
 ## Errors you may see
 
-In development, AnvilUI logs `[anvilui] …` errors with a fix and a doc path for: a missing stylesheet, components outside `AnvilRoot`, `asChild`, `variant` on Button/IconButton/Typography/Skeleton, `label` on Checkbox/Switch/Radio, missing `aria-label` (also on groups and navigation), a range Slider without `getAriaLabel`, a TimePicker inside a Field, non-function Combobox/Search children, a Tooltip without one element child, and parts outside their parent. Base UI's own errors look like `Base UI: MenuRootContext is missing. Menu parts must be placed within <Menu.Root>`. `<Menu.Root>` there means AnvilUI's `<Menu>` (likewise `<Tabs.Root>` → `<Tabs>`, `<Dialog.Root>` → `<Dialog>`).
+In development, AnvilUI logs `[anvilui] …` errors with a fix and a doc path for: a missing stylesheet, components outside `AnvilRoot`, `asChild`, `variant` on Button/IconButton/Typography/Skeleton, `label` on Checkbox/Switch/Radio, missing `aria-label` (also on groups and navigation), a range Slider without `getAriaLabel`, a TimePicker inside a Field, `onDrop` on FileInput, non-function Combobox/Search children, a Tooltip without one element child, and parts outside their parent. Base UI's own errors look like `Base UI: MenuRootContext is missing. Menu parts must be placed within <Menu.Root>`. `<Menu.Root>` there means AnvilUI's `<Menu>` (likewise `<Tabs.Root>` → `<Tabs>`, `<Dialog.Root>` → `<Dialog>`).
 
 ## More
 
