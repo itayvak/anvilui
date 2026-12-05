@@ -92,6 +92,12 @@
     transition: 10ms var(--avl-ease-out);
 }
 
+/* The pill squashes instead: wider and shorter, so the springy release
+   bounces it back through its shape */
+.avl-fab-extended:active:not(:disabled) {
+    transform: scale(1.02, 0.9);
+}
+
 .avl-fab:disabled {
     opacity: var(--avl-disabled-opacity);
     cursor: default;
