@@ -332,10 +332,12 @@ export type {
 export {
     NavigationList,
     NavigationListItem,
+    NavigationListSection,
 } from './components/NavigationList/NavigationList'
 export type {
     NavigationListProps,
     NavigationListItemProps,
+    NavigationListSectionProps,
 } from './components/NavigationList/NavigationList'
 
 export {

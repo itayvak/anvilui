@@ -70,3 +70,5 @@ export function Example() {
     )
 }
 ```
+
+To show a `NavigationList` sidebar on wide screens and this drawer on narrow ones, see [navigation-list.md](navigation-list.md#responsive-layout-a-drawer-on-small-screens).

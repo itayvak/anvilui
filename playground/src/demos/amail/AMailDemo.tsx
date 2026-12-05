@@ -12,9 +12,9 @@ import {
     NavigationDrawerPopup,
     NavigationDrawerTitle,
     NavigationDrawerTrigger,
-    NavigationRail,
-    NavigationRailItem,
-    NavigationRailToggle,
+    NavigationList,
+    NavigationListItem,
+    NavigationListSection,
     Popover,
     PopoverClose,
     PopoverPopup,
@@ -111,6 +111,9 @@ function useRoute() {
     return [route, navigate] as const
 }
 
+// The sidebar's width, as the user last left it
+const SIDEBAR_WIDTH_KEY = 'amail-sidebar-width'
+
 export function inView(message: Message, view: View) {
     if (view === 'starred') return message.starred && message.folder !== 'trash'
     if (view.startsWith('label-')) {
@@ -149,6 +152,11 @@ export function AMailDemo() {
     const snackbar = useSnackbar()
     const [messages, setMessages] = useState(initialMessages)
     const [search, setSearch] = useState('')
+    // Controlled, so a double-click on the handle still resets to the
+    // list's default width rather than to the saved one
+    const [sidebarWidth, setSidebarWidth] = useState(
+        () => Number(localStorage.getItem(SIDEBAR_WIDTH_KEY)) || 280
+    )
     const [settings, setSettings] = useState<Settings>(defaultSettings)
     const [compose, setCompose] = useState<{ open: boolean; draft: Draft }>({
         open: false,
@@ -235,6 +243,29 @@ export function AMailDemo() {
         })
     }
 
+    const markAllRead = (view: View) => {
+        const ids = messages
+            .filter((m) => inView(m, view) && m.unread)
+            .map((m) => m.id)
+        update(ids, { unread: false })
+        snackbar.show({
+            message: `${ids.length} marked as read in ${viewName(view)}`,
+        })
+    }
+
+    // Shown on hover or focus, only where there's something to mark
+    const markReadAction = (view: View) =>
+        unreadIn(view) > 0 ? (
+            <IconButton
+                icon="done_all"
+                aria-label={`Mark all as read in ${viewName(view)}`}
+                size="small"
+                fillType="text"
+                color="container"
+                onClick={() => markAllRead(view)}
+            />
+        ) : undefined
+
     const navItems = folders.map((f) => ({
         view: f.id,
         label: f.label,
@@ -305,48 +336,62 @@ export function AMailDemo() {
                 />
 
                 <div className="am-body">
-                    <NavigationRail
-                        className="am-sidebar am-wide-only"
+                    <NavigationList
+                        className="am-sidebar"
                         aria-label="Folders"
+                        resizable
+                        width={sidebarWidth}
+                        onWidthChange={(width) => {
+                            setSidebarWidth(width)
+                            localStorage.setItem(
+                                SIDEBAR_WIDTH_KEY,
+                                String(width)
+                            )
+                        }}
+                        footer={
+                            <Progress
+                                className="am-storage"
+                                label="4.2 GB of 15 GB used"
+                                value={28}
+                            />
+                        }
                     >
-                        <NavigationRailToggle aria-label="Menu" />
                         {navItems.map((item) => (
-                            <NavigationRailItem
+                            <NavigationListItem
                                 key={item.view}
                                 href={`#${item.view}`}
                                 icon={item.icon}
                                 label={item.label}
                                 active={route.view === item.view && !search}
                                 end={item.count > 0 ? item.count : undefined}
+                                action={markReadAction(item.view)}
                             />
                         ))}
-                        <div className="am-expanded-only">
-                            <Divider />
-                            <Typography
-                                as="h2"
-                                type="caption"
-                                className="am-sidebar-heading"
-                            >
-                                Labels
-                            </Typography>
-                        </div>
-                        {labels.map((l) => (
-                            <NavigationRailItem
-                                key={l.id}
-                                href={`#label-${l.id}`}
-                                icon="label"
-                                label={l.label}
-                                active={
-                                    route.view === `label-${l.id}` && !search
-                                }
-                            />
-                        ))}
-                        <Progress
-                            className="am-storage am-expanded-only"
-                            label="4.2 GB of 15 GB used"
-                            value={28}
-                        />
-                    </NavigationRail>
+                        <NavigationListSection label="Labels">
+                            {labels.map((l) => {
+                                const view = `label-${l.id}`
+                                const unread = unreadIn(view)
+                                return (
+                                    <NavigationListItem
+                                        key={l.id}
+                                        href={`#${view}`}
+                                        start={
+                                            <span
+                                                className="am-label-dot"
+                                                style={{
+                                                    backgroundColor: `var(--avl-color-${l.color})`,
+                                                }}
+                                            />
+                                        }
+                                        label={l.label}
+                                        active={route.view === view && !search}
+                                        end={unread > 0 ? unread : undefined}
+                                        action={markReadAction(view)}
+                                    />
+                                )
+                            })}
+                        </NavigationListSection>
+                    </NavigationList>
 
                     {/* Stays mounted while a message is open, so selection,
                         tab and scroll position are still there on the way back */}

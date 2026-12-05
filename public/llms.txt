@@ -66,7 +66,7 @@ The same docs ship inside the package at `node_modules/anvilui/AGENTS.md` and `n
 - [AppBar](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/app-bar.md): AppBar, the top bar (`label`, `start`, `end`)
 - [NavigationBar](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/navigation-bar.md): NavigationBar, bottom navigation for mobile
 - [NavigationRail](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/navigation-rail.md): NavigationRail, collapsible side navigation
-- [NavigationList](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/navigation-list.md): NavigationList, a text-only sidebar of links
+- [NavigationList](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/navigation-list.md): NavigationList, a sidebar of links (icons, avatars, badges, hover actions, nested items) with collapsible sections, a fixed header/footer, a resizable width, and the responsive sidebar/drawer layout
 - [NavigationDrawer](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/navigation-drawer.md): NavigationDrawer, a slide-in side navigation
 - [Tabs](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/tabs.md): Tabs, TabsList, TabsTab, TabsPanel
 - [FloatingToolbar](https://raw.githubusercontent.com/itayvak/anvilui/main/core/docs/floating-toolbar.md): FloatingToolbar, a floating pill of icon buttons

@@ -59,7 +59,7 @@ One line per page. Start with [../AGENTS.md](../AGENTS.md). Paths are relative t
 - [app-bar.md](app-bar.md): AppBar, the top bar (`label`, `start`, `end`)
 - [navigation-bar.md](navigation-bar.md): NavigationBar, bottom navigation for mobile
 - [navigation-rail.md](navigation-rail.md): NavigationRail, collapsible side navigation
-- [navigation-list.md](navigation-list.md): NavigationList, a text-only sidebar of links
+- [navigation-list.md](navigation-list.md): NavigationList, a sidebar of links (icons, avatars, badges, hover actions, nested items) with collapsible sections, a fixed header/footer, a resizable width, and the responsive sidebar/drawer layout
 - [navigation-drawer.md](navigation-drawer.md): NavigationDrawer, a slide-in side navigation
 - [tabs.md](tabs.md): Tabs, TabsList, TabsTab, TabsPanel
 - [floating-toolbar.md](floating-toolbar.md): FloatingToolbar, a floating pill of icon buttons

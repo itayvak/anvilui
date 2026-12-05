@@ -141,38 +141,37 @@ export default function App() {
                 </main>
             ) : (
                 <div className="pg-layout">
-                    <div className="pg-sidebar">
-                        <Search
-                            aria-label="Search components"
-                            placeholder="Search components"
-                            color="container"
-                            className="pg-sidebar-search"
-                            items={[]}
-                            value={query}
-                            onValueChange={setQuery}
-                        >
-                            {() => null}
-                        </Search>
-                        <NavigationList
-                            aria-label="Components"
-                            className="pg-sidebar-list"
-                        >
-                            {shownNames.map((n) => (
-                                <NavigationListItem
-                                    key={n}
-                                    label={n}
-                                    href={`#${n}`}
-                                    active={n === name}
-                                    onClick={() => setName(n)}
-                                />
-                            ))}
-                        </NavigationList>
+                    <NavigationList
+                        aria-label="Components"
+                        className="pg-sidebar"
+                        header={
+                            <Search
+                                aria-label="Search components"
+                                placeholder="Search components"
+                                color="container"
+                                items={[]}
+                                value={query}
+                                onValueChange={setQuery}
+                            >
+                                {() => null}
+                            </Search>
+                        }
+                    >
+                        {shownNames.map((n) => (
+                            <NavigationListItem
+                                key={n}
+                                label={n}
+                                href={`#${n}`}
+                                active={n === name}
+                                onClick={() => setName(n)}
+                            />
+                        ))}
                         {shownNames.length === 0 && (
                             <Typography className="pg-sidebar-empty">
                                 No components match "{query.trim()}".
                             </Typography>
                         )}
-                    </div>
+                    </NavigationList>
                     <main className="pg-main">
                         <Playground />
                     </main>

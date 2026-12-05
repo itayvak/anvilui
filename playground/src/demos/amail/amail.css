@@ -46,25 +46,20 @@
     min-height: 0;
 }
 
-.am-sidebar {
-    flex-shrink: 0;
-    /* More folders than fit on a short screen: scroll rather than clip */
-    overflow-x: hidden;
-    overflow-y: auto;
-}
-
-.am-sidebar[data-expanded='false'] .am-expanded-only {
-    display: none;
-}
-
-.am-sidebar-heading {
-    display: block;
-    padding: var(--avl-spacing-x4) var(--avl-spacing-x4) var(--avl-spacing-x2);
-}
-
+/* Lined up with the items' text */
 .am-storage {
-    margin-top: var(--avl-spacing-x6);
-    padding-inline: var(--avl-spacing-x4);
+    padding: var(--avl-spacing-x3) var(--avl-spacing-x4) 0;
+}
+
+/* Sized like the folder icons, so the labels line up with the folders' */
+.am-label-dot {
+    width: var(--avl-spacing-x6);
+    height: var(--avl-spacing-x6);
+    border-radius: var(--avl-radius-full);
+    /* A dot in the middle of an icon-sized box */
+    background-clip: content-box;
+    padding: 7px;
+    box-sizing: border-box;
 }
 
 .am-drawer-divider {
@@ -103,7 +98,7 @@
 
 /* Medium: the sidebar folds into the drawer */
 @media (max-width: 1100px) {
-    .am-wide-only {
+    .am-sidebar.avl-navigation-list {
         display: none;
     }
 

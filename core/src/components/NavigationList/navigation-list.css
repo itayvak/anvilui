@@ -1,27 +1,115 @@
-/* Text-only pills, styled like the items of an expanded NavigationRail */
+/* Fills its parent's height: header and footer keep their size, the body
+   takes the rest and scrolls on its own, so they stay in view */
 .avl-navigation-list {
     display: flex;
     flex-direction: column;
-    gap: 2px;
     box-sizing: border-box;
-    padding: var(--avl-spacing-x3);
+    height: 100%;
     background-color: var(--avl-color-surface);
     color: var(--avl-color-on-surface);
 }
 
-.avl-navigation-list-item {
-    /* A block, not flex: text-overflow only works on block containers */
-    display: block;
+/* Its width is the user's choice: flex layouts shouldn't squeeze it. Also
+   the containing block for the handle (a consumer's sticky works too). */
+.avl-navigation-list-resizable {
+    position: relative;
     flex-shrink: 0;
+}
+
+/* A strip on the inline-end edge, mostly outside it so it doesn't cover the
+   links' scrollbar. Shows a line on the edge on hover, focus or drag. */
+.avl-navigation-list-resize-handle {
+    position: absolute;
+    z-index: 1;
+    inset-block: 0;
+    inset-inline-end: -6px;
+    width: var(--avl-spacing-x2);
+    cursor: col-resize;
+    touch-action: none;
+}
+
+.avl-navigation-list-resize-handle::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    /* Centered on the list's edge, 2px into the handle */
+    inset-inline-start: 1px;
+    width: 2px;
+    background-color: var(--avl-color-primary);
+    opacity: 0;
+    transition: opacity var(--avl-ease-length-short) linear;
+}
+
+.avl-navigation-list-resize-handle:hover::after,
+.avl-navigation-list-resize-handle:focus-visible::after,
+.avl-navigation-list-resize-handle[data-dragging]::after {
+    opacity: 1;
+}
+
+/* Fingers need a wider target: half inside the edge, half outside */
+@media (pointer: coarse) {
+    .avl-navigation-list-resize-handle {
+        inset-inline-end: calc(var(--avl-spacing-x3) * -1);
+        width: var(--avl-spacing-x6);
+    }
+
+    .avl-navigation-list-resize-handle::after {
+        inset-inline-start: calc(var(--avl-spacing-x3) - 1px);
+    }
+}
+
+/* The padding (12px) is wider than the items' focus ring (3px outline + 2px
+   offset), so the scroll clip never cuts it off */
+.avl-navigation-list-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 0;
+    padding: var(--avl-spacing-x3);
+    overflow: hidden auto;
+}
+
+/* The body's padding already separates them from the links */
+.avl-navigation-list-header,
+.avl-navigation-list-footer {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+}
+
+/* Controls like a button and a search field need more room than links */
+.avl-navigation-list-header {
+    gap: var(--avl-spacing-x2);
+    padding: var(--avl-spacing-x3) var(--avl-spacing-x3) 0;
+}
+
+/* Usually more items, so they're spaced like the ones above */
+.avl-navigation-list-footer {
+    gap: 2px;
+    padding: 0 var(--avl-spacing-x3) var(--avl-spacing-x3);
+}
+
+/* Pills, styled like the items of an expanded NavigationRail */
+.avl-navigation-list-item {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--avl-spacing-x3);
+    box-sizing: border-box;
+    /* Also rendered as a <button> for in-page switching: undo its defaults */
+    width: 100%;
+    margin: 0;
+    min-height: var(--avl-spacing-x12);
     padding: 0 var(--avl-spacing-x4);
-    line-height: var(--avl-spacing-x12);
-    overflow: hidden;
+    border: none;
     border-radius: var(--avl-radius-full);
+    background-color: transparent;
     color: inherit;
+    font-family: var(--avl-font-main);
     font-size: var(--avl-font-size-label);
+    text-align: start;
     font-weight: var(--avl-font-weight-medium);
-    white-space: nowrap;
-    text-overflow: ellipsis;
     text-decoration: none;
     cursor: pointer;
     transition:
@@ -47,4 +135,305 @@
     background-color: var(--avl-color-tonal-container);
     color: var(--avl-color-on-tonal-container);
     font-weight: var(--avl-font-weight-semibold);
+}
+
+/* Filled icon for the current page, outlined for the rest, like the other
+   navigation components */
+.avl-navigation-list-item[aria-current='page'] .avl-icon {
+    font-variation-settings:
+        'FILL' 1,
+        'wght' 400,
+        'GRAD' 0;
+}
+
+/* The label truncates, not the icon: text-overflow needs a block, not the
+   flex row */
+.avl-navigation-list-item-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.avl-navigation-list-item-start {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+}
+
+.avl-navigation-list-item-end {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    font-size: var(--avl-font-size-label-small);
+}
+
+/* Sections stand apart from what's around them */
+.avl-navigation-list-section:not(:first-child),
+.avl-navigation-list-section
+    + :is(
+        .avl-navigation-list-item,
+        .avl-navigation-list-row,
+        .avl-navigation-list-branch
+    ) {
+    margin-top: var(--avl-spacing-x2);
+}
+
+/* The title row: a pill like the items, with a chevron at the end */
+.avl-navigation-list-section-trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--avl-spacing-x2);
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--avl-spacing-x10);
+    padding: 0 var(--avl-spacing-x3) 0 var(--avl-spacing-x4);
+    border: none;
+    border-radius: var(--avl-radius-full);
+    background-color: transparent;
+    color: inherit;
+    font-family: var(--avl-font-main);
+    font-size: var(--avl-font-size-label);
+    font-weight: var(--avl-font-weight-bold);
+    text-align: start;
+    cursor: pointer;
+    transition:
+        background-color var(--avl-ease-length-short) linear,
+        transform var(--avl-ease-length-normal) var(--avl-ease-out);
+}
+
+.avl-navigation-list-section-trigger:hover:not([data-disabled]) {
+    background-color: color-mix(
+        in srgb,
+        var(--avl-color-on-surface) 8%,
+        transparent
+    );
+}
+
+.avl-navigation-list-section-trigger:active:not([data-disabled]) {
+    transform: scale(0.98, 0.94);
+    transition: 10ms var(--avl-ease-out);
+}
+
+.avl-navigation-list-section-trigger[data-disabled] {
+    opacity: var(--avl-disabled-opacity);
+    cursor: default;
+}
+
+.avl-navigation-list-section-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.avl-navigation-list-section-trigger .avl-icon {
+    flex-shrink: 0;
+    transition:
+        opacity var(--avl-ease-length-short) linear,
+        transform var(--avl-ease-length-slow) var(--avl-ease-smooth);
+}
+
+/* The chevron appears on hover or keyboard focus. Touch screens can't hover,
+   so they always show it. */
+@media (hover: hover) {
+    .avl-navigation-list-section-trigger .avl-icon {
+        opacity: 0;
+    }
+
+    .avl-navigation-list-section-trigger:hover:not([data-disabled]) .avl-icon,
+    .avl-navigation-list-section-trigger:focus-visible .avl-icon {
+        opacity: 1;
+    }
+}
+
+.avl-navigation-list-section-trigger[data-panel-open] .avl-icon {
+    transform: rotate(180deg);
+}
+
+/* Base UI measures the content into --collapsible-panel-height. The panel
+   reaches 5px past the items on each side (and pads it back) so the clip
+   doesn't cut off their focus ring (3px outline + 2px offset). */
+.avl-navigation-list-section-panel,
+.avl-navigation-list-item-panel {
+    height: var(--collapsible-panel-height);
+    margin-inline: -5px;
+    overflow: hidden;
+    transition: height var(--avl-ease-length-slow) var(--avl-ease-smooth);
+}
+
+:is(
+        .avl-navigation-list-section-panel,
+        .avl-navigation-list-item-panel
+    )[hidden]:not([hidden='until-found']) {
+    display: none;
+}
+
+:is(.avl-navigation-list-section-panel, .avl-navigation-list-item-panel):is(
+    [data-starting-style],
+    [data-ending-style]
+) {
+    height: 0;
+}
+
+.avl-navigation-list-section-content,
+.avl-navigation-list-item-children {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px;
+}
+
+/* Each level steps in, so the tree reads at a glance */
+.avl-navigation-list-item-children {
+    padding-inline-start: calc(5px + var(--avl-spacing-x4));
+}
+
+/* A link or section title with buttons at its end: an `action`, and for an
+   item with nested items, the toggle. They can't nest inside the link or
+   the title's button, so they're siblings laid over its end, and the link
+   or title leaves room for them so its label truncates before them. */
+.avl-navigation-list-row {
+    /* Room for one 32px button: its inset, the button and a gap before it */
+    --avl-navigation-list-row-space: calc(
+        var(--avl-spacing-x3) + var(--avl-spacing-x8)
+    );
+    position: relative;
+    flex-shrink: 0;
+}
+
+.avl-navigation-list-row-action.avl-navigation-list-row-toggle {
+    --avl-navigation-list-row-space: calc(
+        var(--avl-spacing-x3) + var(--avl-spacing-x8) * 2
+    );
+}
+
+.avl-navigation-list-row > .avl-navigation-list-item,
+.avl-navigation-list-row > .avl-navigation-list-section-trigger {
+    padding-inline-end: var(--avl-navigation-list-row-space);
+}
+
+.avl-navigation-list-row-end {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: var(--avl-spacing-x2);
+    display: flex;
+    align-items: center;
+    transform: translateY(-50%);
+}
+
+.avl-navigation-list-action {
+    display: flex;
+    align-items: center;
+    gap: var(--avl-spacing-x1);
+    transition: opacity var(--avl-ease-length-short) linear;
+}
+
+/* Touch screens can't hover, so the action always shows there. With a
+   mouse it shows on hover, keyboard focus, or while its menu is open, and
+   the item's `end` steps aside for it. */
+@media (hover: hover) {
+    .avl-navigation-list-row-action:not(
+            :hover,
+            :has(:focus-visible),
+            :has([data-popup-open])
+        )
+        .avl-navigation-list-action {
+        opacity: 0;
+    }
+
+    /* While the action hides, only the toggle needs room */
+    .avl-navigation-list-row-action.avl-navigation-list-row-toggle:not(
+            :hover,
+            :has(:focus-visible),
+            :has([data-popup-open])
+        ) {
+        --avl-navigation-list-row-space: calc(
+            var(--avl-spacing-x3) + var(--avl-spacing-x8)
+        );
+    }
+
+    .avl-navigation-list-row-action:not(.avl-navigation-list-row-toggle):not(
+            :hover,
+            :has(:focus-visible),
+            :has([data-popup-open])
+        )
+        > .avl-navigation-list-item {
+        padding-inline-end: var(--avl-spacing-x4);
+    }
+
+    .avl-navigation-list-row-action:not(.avl-navigation-list-row-toggle):not(
+            :hover,
+            :has(:focus-visible),
+            :has([data-popup-open])
+        )
+        > .avl-navigation-list-section-trigger {
+        padding-inline-end: var(--avl-spacing-x3);
+    }
+
+    .avl-navigation-list-row-action:is(
+            :hover,
+            :has(:focus-visible),
+            :has([data-popup-open])
+        )
+        .avl-navigation-list-item-end {
+        display: none;
+    }
+
+    /* Pointing at the action still counts as pointing at its row */
+    .avl-navigation-list-row:hover
+        > .avl-navigation-list-section-trigger:not([data-disabled])
+        .avl-icon {
+        opacity: 1;
+    }
+}
+
+.avl-navigation-list-row:hover
+    > .avl-navigation-list-item:not([aria-current='page']),
+.avl-navigation-list-row:hover
+    > .avl-navigation-list-section-trigger:not([data-disabled]) {
+    background-color: color-mix(
+        in srgb,
+        var(--avl-color-on-surface) 8%,
+        transparent
+    );
+}
+
+/* Shows and hides an item's nested items. Always visible, so the tree's
+   shape is too. currentColor, so it reads on the active item's pill. */
+.avl-navigation-list-item-toggle {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--avl-spacing-x8);
+    height: var(--avl-spacing-x8);
+    padding: 0;
+    border: none;
+    border-radius: var(--avl-radius-full);
+    background-color: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition:
+        background-color var(--avl-ease-length-short) linear,
+        transform var(--avl-ease-length-normal) var(--avl-ease-out);
+}
+
+.avl-navigation-list-item-toggle:hover {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.avl-navigation-list-item-toggle:active {
+    transform: scale(0.95);
+    transition: 10ms var(--avl-ease-out);
+}
+
+.avl-navigation-list-item-toggle .avl-icon {
+    transition: transform var(--avl-ease-length-slow) var(--avl-ease-smooth);
+}
+
+.avl-navigation-list-item-toggle[data-panel-open] .avl-icon {
+    transform: rotate(180deg);
 }
